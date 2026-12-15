@@ -1,9 +1,9 @@
 method,X,Y,GABS,rank,quadrant
-SAFe,3.730233,4.082353,3.898358,1,Integrated Leaders
-DevOps,4.576744,3.194118,3.762429,2,Integrated Leaders
-KIBO,3.781395,3.411765,3.587083,3,Integrated Leaders
-DSDM,3.475556,3.446154,3.460792,4,Integrated Leaders
-PRINCE2 Agile,3.344186,3.464706,3.403379,5,Integrated Leaders
+SAFe,3.730233,4.082353,3.898358,1,Integrated Frontier
+DevOps,4.576744,3.194118,3.762429,2,Integrated Frontier
+KIBO,3.781395,3.411765,3.587083,3,Integrated Frontier
+DSDM,3.475556,3.446154,3.460792,4,Integrated Frontier
+PRINCE2 Agile,3.344186,3.464706,3.403379,5,Integrated Frontier
 DAD,3.817778,2.820513,3.244236,6,Agile-First
 Scrum,3.960207,2.551885,3.103762,7,Agile-First
 XP,4.07907,2.494118,3.095509,8,Agile-First

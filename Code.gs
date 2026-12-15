@@ -33,7 +33,7 @@ function gammq(a, x) { if (x < a + 1) { var ap = a, sum = 1 / a, del = sum; for 
 function tieSum(all) { var r = {}; all.forEach(function (v) { r[v] = (r[v] || 0) + 1; }); var s = 0; for (var k in r) s += Math.pow(r[k], 3) - r[k]; return s; }
 function kruskal(groups) { var all = [].concat.apply([], groups), N = all.length, rk = ranks(all), pos = 0, H = 0; groups.forEach(function (g) { var s = 0; for (var i = 0; i < g.length; i++) s += rk[pos + i]; pos += g.length; H += s * s / g.length; }); H = 12 / (N * (N + 1)) * H - 3 * (N + 1); H /= 1 - tieSum(all) / (N * N * N - N); return gammq((groups.length - 1) / 2, H / 2); }
 function mannWhitney(a, b) { var all = a.concat(b), N = all.length, rk = ranks(all), r1 = 0; for (var i = 0; i < a.length; i++) r1 += rk[i]; var u = r1 - a.length * (a.length + 1) / 2, mu = a.length * b.length / 2; var sd = Math.sqrt(a.length * b.length / 12 * ((N + 1) - tieSum(all) / (N * (N - 1)))); var z = (Math.abs(u - mu) - 0.5) / sd; return 2 * (1 - normCdf(z)); }
-function quad(x, y, t) { return x >= t ? (y >= t ? 'Integrated Leaders' : 'Agile-First') : (y >= t ? 'Governance-Heavy' : 'Baseline'); }
+function quad(x, y, t) { return x >= t ? (y >= t ? 'Integrated Frontier' : 'Agile-First') : (y >= t ? 'Governance-Heavy' : 'Baseline'); }
 
 // ---------- data
 function loadData() {

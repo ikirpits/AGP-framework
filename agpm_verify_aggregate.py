@@ -12,7 +12,7 @@ from scipy.stats import wilcoxon, spearmanr
 d = pd.read_csv(sys.argv[1] if len(sys.argv) > 1 else "agpm_method_results.csv")
 A = [f"A{i}" for i in range(1, 6)]; G = [f"G{i}" for i in range(1, 6)]
 def quad(x, y):
-    return np.where(x >= 3, np.where(np.round(y, 9) >= 3, "Integrated Leaders", "Agile-First"),
+    return np.where(x >= 3, np.where(np.round(y, 9) >= 3, "Integrated Frontier", "Agile-First"),
                     np.where(np.round(y, 9) >= 3, "Governance-Heavy", "Baseline"))
 def summary(t, label, gcols=G):
     x = t[A].mean(axis=1); y = t[gcols].mean(axis=1); gap = y - x
@@ -21,7 +21,7 @@ def summary(t, label, gcols=G):
     q = pd.Series(quad(x.values, y.values)).value_counts().to_dict()
     print(f"{label}: n={len(t)} X={x.mean():.4f} Y={y.mean():.4f} gap={gap.mean():.4f} Wilcoxon W={w.statistic:.0f} "
           f"exact p={w.pvalue:.5f} lower on governance={int((gap < 0).sum())}/{len(t)} Spearman={rho:.3f} (p={p:.4f})")
-    print("  quadrants:", {k: q.get(k, 0) for k in ["Integrated Leaders", "Agile-First", "Governance-Heavy", "Baseline"]})
+    print("  quadrants:", {k: q.get(k, 0) for k in ["Integrated Frontier", "Agile-First", "Governance-Heavy", "Baseline"]})
     return x, y, gabs
 x, y, gabs = summary(d, "All methods")
 print(f"  largest difference from the file: X {abs(x - d.X_agility).max():.2e}, Y {abs(y - d.Y_governance).max():.2e}, GABS {abs(gabs - d.GABS).max():.2e}")

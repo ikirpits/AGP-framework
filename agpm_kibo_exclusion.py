@@ -20,7 +20,7 @@ def scores(L):
         X.setdefault(m, []).append(d[d.criterion.isin(A)].score.mean()); Y.setdefault(m, []).append(d[d.criterion.isin(G)].score.mean())
     ms = sorted(X); x = np.array([np.mean(X[m]) for m in ms]); y = np.array([np.mean(Y[m]) for m in ms])
     return ms, x, y, 2 * x * y / (x + y)
-def quad(x, y, t=3.0): return np.where(x >= t, np.where(y >= t, 'Integrated Leaders', 'Agile-First'), np.where(y >= t, 'Governance-Heavy', 'Baseline'))
+def quad(x, y, t=3.0): return np.where(x >= t, np.where(y >= t, 'Integrated Frontier', 'Agile-First'), np.where(y >= t, 'Governance-Heavy', 'Baseline'))
 def crit_means(L):
     c = {}
     for (m, g, k), d in L.groupby(['method', 'group', 'criterion']): c.setdefault((m, k), []).append(d.score.mean())
@@ -30,7 +30,7 @@ def summary(L, label, drop=None):
     w = wilcoxon(x, y, method='exact'); rho, p = spearmanr(x, y)
     cm = crit_means(L); ag = [np.mean([np.mean(cm[(m, k)]) for m in ms]) for k in A]; gv = [np.mean([np.mean(cm[(m, k)]) for m in ms]) for k in G]
     return dict(set=label, methods=len(ms), mean_agility=round(x.mean(), 4), mean_governance=round(y.mean(), 4), gap_Y_minus_X=round((y - x).mean(), 4),
-                governance_below_agility=f'{int((y < x).sum())}/{len(ms)}', integrated_leaders=int((q == 'Integrated Leaders').sum()),
+                governance_below_agility=f'{int((y < x).sum())}/{len(ms)}', integrated_frontier=int((q == 'Integrated Frontier').sum()),
                 agile_first=int((q == 'Agile-First').sum()), governance_heavy=int((q == 'Governance-Heavy').sum()), baseline=int((q == 'Baseline').sum()),
                 wilcoxon_statistic=float(w.statistic), wilcoxon_exact_p=round(float(w.pvalue), 5), spearman_X_Y=round(float(rho), 3), spearman_p=round(float(p), 4),
                 lowest_agility_criterion_mean=round(min(ag), 3), highest_governance_criterion_mean=round(max(gv), 3),

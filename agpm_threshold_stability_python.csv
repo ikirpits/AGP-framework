@@ -1,4 +1,4 @@
-threshold,methods_ge_90pct_stable,integrated_leaders,min_share_integrated_leaders
+threshold,methods_ge_90pct_stable,integrated_frontier,min_share_integrated_frontier
 3.0,18,5,0.9928
 2.75,18,7,0.7846
 2.5,16,9,0.7716

@@ -103,8 +103,8 @@ print(); print(dx.to_string())
 print('max |d| X lo/hi',dx.d_Xlo.abs().max(),dx.d_Xhi.abs().max(),'Y lo/hi',dx.d_Ylo.abs().max(),dx.d_Yhi.abs().max())
 # Quadrant probabilities over the same resamples (threshold 3.0 on both axes, as in the manuscript)
 def quad(x,y):
-    return np.where((x>=3)&(np.round(y,9)>=3),'Integrated Leaders',np.where(x>=3,'Agile-First',np.where(np.round(y,9)>=3,'Governance-Heavy','Baseline')))
-Q=quad(XB,YB); names=['Integrated Leaders','Agile-First','Governance-Heavy','Baseline']
+    return np.where((x>=3)&(np.round(y,9)>=3),'Integrated Frontier',np.where(x>=3,'Agile-First',np.where(np.round(y,9)>=3,'Governance-Heavy','Baseline')))
+Q=quad(XB,YB); names=['Integrated Frontier','Agile-First','Governance-Heavy','Baseline']
 base=quad(X0,Y0)
 qp=pd.DataFrame({'method':methods,'point_quadrant':[base[mi[m]] for m in methods],'X':X0.round(4),'Y':Y0.round(4)})
 for q in names: qp['P('+q+')']=[round(float((Q[:,mi[m]]==q).mean()),4) for m in methods]

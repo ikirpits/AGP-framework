@@ -40,7 +40,7 @@ r["rank"] = rankdata(-r.GABS, method="min").astype(int)
 
 def quad(x, y):
     if x >= THRESHOLD:
-        return "Integrated Leaders" if y >= THRESHOLD else "Agile-First"
+        return "Integrated Frontier" if y >= THRESHOLD else "Agile-First"
     return "Governance-Heavy" if y >= THRESHOLD else "Baseline"
 
 
