@@ -2,15 +2,17 @@
 Usage: python agpm_reliability.py AGPM_dataset_anonymized.xlsx [seed]
 
 Outputs (printed, and written next to the script):
-  agpm_reliability_criterion_level.csv   Supplementary Table S1 (per group and criterion)
-  agpm_reliability_panel_level.csv       per group and dimension
+  Supplementary_Table_S1_criterion_level.csv   Supplementary Table S1 (per group and criterion), with ICC 95% CIs
+  agpm_reliability_panel_level.csv             Table 5 (per group and dimension), with ICC 95% CIs
 and prints the split-half and leave-one-rater-out stability of the GABS ranking.
 
 Definitions
   Ordinal alpha: Krippendorff's alpha for ordinal data (missing ratings allowed). Targets are the methods
     of a group (criterion level) or the method x criterion cells of a dimension (panel level).
   ICC(A,1) and ICC(A,k): two-way random effects, absolute agreement, single rater and mean of k raters
-    (McGraw and Wong, 1996). Rows are targets (methods), columns are raters. At panel level each rater's score
+    (McGraw and Wong, 1996). 95% confidence intervals use the F-distribution method for case 2A of McGraw and
+    Wong (1996), applying the correction published in Psychological Methods, Vol. 1, No. 4; the results agree
+    with the implementation in the pingouin package to machine precision. Rows are targets (methods), columns are raters. At panel level each rater's score
     is the mean of the criteria of the dimension. Raters who did not complete a session
     are dropped from the criteria of that session. Cells with missing ratings use the complete-case rows.
   Same score and Within 1 point: share of rater pairs, over all targets, with identical scores or scores
@@ -20,7 +22,7 @@ Definitions
     rater-level alpha; the ICC(A,k) of the mean ratings is reported separately because the study
     interprets the aggregated ratings."""
 import sys, itertools, numpy as np, pandas as pd
-from scipy.stats import spearmanr
+from scipy.stats import spearmanr, f as fdist
 
 SRC = sys.argv[1] if len(sys.argv) > 1 else 'AGPM_dataset_anonymized.xlsx'
 SEED = int(sys.argv[2]) if len(sys.argv) > 2 else 2026
@@ -45,15 +47,22 @@ def krippendorff_ordinal(M):
     den = sum(n_c[c] * n_c[k] * d2(c, k) for c in range(5) for k in range(5)) / (n - 1)
     return 1 - num / den
 
-def icc_a(M):
-    """M: targets x raters, complete cases only. Returns ICC(A,1), ICC(A,k)."""
+def icc_a(M, alpha=0.05):
+    """M: targets x raters, complete cases only. Returns ICC(A,1), ICC(A,k) and their 95% CIs."""
     n, k = M.shape; g = M.mean()
     ssr = k * ((M.mean(1) - g) ** 2).sum(); ssc = n * ((M.mean(0) - g) ** 2).sum()
     sst = ((M - g) ** 2).sum(); sse = sst - ssr - ssc
     msr = ssr / (n - 1); msc = ssc / (k - 1); mse = sse / ((n - 1) * (k - 1))
     a1 = (msr - mse) / (msr + (k - 1) * mse + k * (msc - mse) / n)
     ak = (msr - mse) / (msr + (msc - mse) / n)
-    return a1, ak
+    # McGraw and Wong (1996), case 2A: Satterthwaite degrees of freedom v, then F bounds
+    a = k * a1 / (n * (1 - a1)); b = 1 + k * a1 * (n - 1) / (n * (1 - a1))
+    v = (a * msc + b * mse) ** 2 / ((a * msc) ** 2 / (k - 1) + (b * mse) ** 2 / ((n - 1) * (k - 1)))
+    fl = fdist.ppf(1 - alpha / 2, n - 1, v); fu = fdist.ppf(1 - alpha / 2, v, n - 1)
+    lo1 = n * (msr - fl * mse) / (fl * (k * msc + (k * n - k - n) * mse) + n * msr)
+    hi1 = n * (fu * msr - mse) / (k * msc + (k * n - k - n) * mse + n * fu * msr)
+    sb = lambda r: k * r / (1 + (k - 1) * r)          # average-measure bounds from the single-measure bounds
+    return a1, ak, (lo1, hi1), (sb(lo1), sb(hi1))
 
 def pair_agree(M):
     """M: raters x targets. Share of rater pairs with equal scores and within one point."""
@@ -80,18 +89,20 @@ for g, dg in L.groupby('group'):
         t = [(m, c) for m in methods]; M = matrix(dg[dg.criterion == c], t)
         M = M[~np.isnan(M).all(1)]
         M = M[(~np.isnan(M)).sum(1) == len(methods)]   # raters who rated every method on this criterion
-        a1, ak = icc_a(M.T); s, w = pair_agree(M)
-        rows.append([g, c, M.shape[0], round(krippendorff_ordinal(M), 3), round(s), round(w), round(a1, 3), round(ak, 3)])
+        a1, ak, c1, ck = icc_a(M.T); s, w = pair_agree(M)
+        rows.append([g, c, M.shape[0], round(krippendorff_ordinal(M), 3), round(s), round(w), round(a1, 3), round(ak, 3),
+                     round(c1[0], 3), round(c1[1], 3), round(ck[0], 3), round(ck[1], 3)])
     for dim, cs in (('Agility', CR[:5]), ('Governance', CR[5:])):
         t = [(m, c) for m in methods for c in cs]; M = matrix(dg[dg.criterion.isin(cs)], t)
         M = M[(~np.isnan(M)).sum(1) == len(t)]
         alpha = krippendorff_ordinal(M)                      # targets: method x criterion cells
         W = M.reshape(M.shape[0], len(methods), len(cs)).mean(2)   # rater's mean over the dimension, per method
-        a1, ak = icc_a(W.T)                                  # targets: methods
-        panel.append([g, dim, M.shape[0], len(t), round(alpha, 3), round(a1, 3), round(ak, 3)])
-S1 = pd.DataFrame(rows, columns=['Group', 'Criterion', 'Raters', 'Ordinal alpha', 'Same score (%)', 'Within 1 point (%)', 'ICC(A,1)', 'ICC(A,k)'])
-P = pd.DataFrame(panel, columns=['Group', 'Dimension', 'Raters', 'Targets', 'Ordinal alpha', 'ICC(A,1)', 'ICC(A,k)'])
-S1.to_csv('agpm_reliability_criterion_level.csv', index=False); P.to_csv('agpm_reliability_panel_level.csv', index=False)
+        a1, ak, c1, ck = icc_a(W.T)                          # targets: methods
+        panel.append([g, dim, M.shape[0], len(t), len(methods), round(alpha, 3), round(a1, 3), round(ak, 3),
+                      round(c1[0], 3), round(c1[1], 3), round(ck[0], 3), round(ck[1], 3)])
+S1 = pd.DataFrame(rows, columns=['Group', 'Criterion', 'Raters', 'Ordinal alpha', 'Same score (%)', 'Within 1 point (%)', 'ICC(A,1)', 'ICC(A,k)', 'ICC(A,1) CI low', 'ICC(A,1) CI high', 'ICC(A,k) CI low', 'ICC(A,k) CI high'])
+P = pd.DataFrame(panel, columns=['Group', 'Dimension', 'Raters', 'Alpha targets', 'ICC targets', 'Ordinal alpha', 'ICC(A,1)', 'ICC(A,k)', 'ICC(A,1) CI low', 'ICC(A,1) CI high', 'ICC(A,k) CI low', 'ICC(A,k) CI high'])
+S1.to_csv('Supplementary_Table_S1_criterion_level.csv', index=False); P.to_csv('agpm_reliability_panel_level.csv', index=False)
 print(S1.to_string(index=False)); print(); print(P.to_string(index=False))
 print('\nCriterion-level ordinal alpha range', S1['Ordinal alpha'].min(), 'to', S1['Ordinal alpha'].max(),
       '| criteria with alpha >= 0.667:', int((S1['Ordinal alpha'] >= 0.667).sum()), 'of', len(S1), '| >= 0.80:', int((S1['Ordinal alpha'] >= 0.80).sum()))

@@ -1,5 +1,5 @@
-Group,Dimension,Raters,Targets,Ordinal alpha,"ICC(A,1)","ICC(A,k)"
-A,Agility,43,55,0.491,0.756,0.993
-A,Governance,34,55,0.477,0.556,0.977
-B,Agility,45,55,0.422,0.698,0.99
-B,Governance,39,55,0.447,0.461,0.971
+Group,Dimension,Raters,Alpha targets,ICC targets,Ordinal alpha,"ICC(A,1)","ICC(A,k)","ICC(A,1) CI low","ICC(A,1) CI high","ICC(A,k) CI low","ICC(A,k) CI high"
+A,Agility,43,55,11,0.491,0.756,0.993,0.597,0.906,0.985,0.998
+A,Governance,34,55,11,0.477,0.556,0.977,0.368,0.798,0.952,0.993
+B,Agility,45,55,11,0.422,0.698,0.99,0.523,0.878,0.98,0.997
+B,Governance,39,55,11,0.447,0.461,0.971,0.285,0.73,0.939,0.991
