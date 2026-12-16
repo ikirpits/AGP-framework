@@ -10,9 +10,13 @@ Definitions
   Ordinal alpha: Krippendorff's alpha for ordinal data (missing ratings allowed). Targets are the methods
     of a group (criterion level) or the method x criterion cells of a dimension (panel level).
   ICC(A,1) and ICC(A,k): two-way random effects, absolute agreement, single rater and mean of k raters
-    (McGraw and Wong, 1996). 95% confidence intervals use the F-distribution method for case 2A of McGraw and
-    Wong (1996), applying the correction published in Psychological Methods, Vol. 1, No. 4; the results agree
-    with the implementation in the pingouin package to machine precision. Rows are targets (methods), columns are raters. At panel level each rater's score
+    (McGraw and Wong, 1996a). 95% confidence intervals use the F-distribution method for case 2A of McGraw and
+    Wong (1996a), with the correction in McGraw and Wong (1996b). The results agree with the implementation
+    in the pingouin package to machine precision.
+    McGraw, K.O., Wong, S.P., 1996a. Forming inferences about some intraclass correlation coefficients.
+      Psychological Methods 1 (1), 30-46. https://doi.org/10.1037/1082-989X.1.1.30
+    McGraw, K.O., Wong, S.P., 1996b. Forming inferences about some intraclass correlation coefficients:
+      Correction. Psychological Methods 1 (4), 390. https://doi.org/10.1037/1082-989X.1.4.390 Rows are targets (methods), columns are raters. At panel level each rater's score
     is the mean of the criteria of the dimension. Raters who did not complete a session
     are dropped from the criteria of that session. Cells with missing ratings use the complete-case rows.
   Same score and Within 1 point: share of rater pairs, over all targets, with identical scores or scores
@@ -55,7 +59,7 @@ def icc_a(M, alpha=0.05):
     msr = ssr / (n - 1); msc = ssc / (k - 1); mse = sse / ((n - 1) * (k - 1))
     a1 = (msr - mse) / (msr + (k - 1) * mse + k * (msc - mse) / n)
     ak = (msr - mse) / (msr + (msc - mse) / n)
-    # McGraw and Wong (1996), case 2A: Satterthwaite degrees of freedom v, then F bounds
+    # McGraw and Wong (1996a, 1996b), case 2A: Satterthwaite degrees of freedom v, then F bounds
     a = k * a1 / (n * (1 - a1)); b = 1 + k * a1 * (n - 1) / (n * (1 - a1))
     v = (a * msc + b * mse) ** 2 / ((a * msc) ** 2 / (k - 1) + (b * mse) ** 2 / ((n - 1) * (k - 1)))
     fl = fdist.ppf(1 - alpha / 2, n - 1, v); fu = fdist.ppf(1 - alpha / 2, v, n - 1)

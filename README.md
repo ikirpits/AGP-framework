@@ -15,7 +15,7 @@ The assessment instrument comprises ten criteria with anchored five-point rating
 | agpm_verify_aggregate.py | Recomputes X, Y and GABS from the criterion means and the headline results (mean scores, gap, exact Wilcoxon test, Spearman correlation, quadrant counts, KIBO-exclusion sensitivity, exclusion of G1 and G4) from agpm_method_results.csv, without rater-level data |
 | agpm_reproduce.py | Reproduces X, Y, GABS, quadrants, ranks, the Wilcoxon test and the X-Y Spearman correlation from the rater-level workbook (restricted, see Data access) |
 | agpm_verify.py | Independent Python bootstrap (5,000 resamples) that cross-checks the GABS, X and Y intervals and rank limits produced by Code.gs, and writes agpm_quadrant_probabilities.csv |
-| agpm_reliability.py | Ordinal alpha, ICC(A,1) and ICC(A,k) with 95% confidence intervals, rater-pair agreement, split-half and leave-one-rater-out stability, from the anonymized workbook (reproduces Table 5 and Supplementary Table S1). The intervals follow McGraw and Wong (1996, Psychological Methods 1 (1), 30–46, https://doi.org/10.1037/1082-989X.1.1.30), case 2A, applying the correction published in Psychological Methods, Vol. 1, No. 4. They agree with the pingouin implementation to machine precision; pingouin is not needed to run the script |
+| agpm_reliability.py | Ordinal alpha, ICC(A,1) and ICC(A,k) with 95% confidence intervals, rater-pair agreement, split-half and leave-one-rater-out stability, from the anonymized workbook (reproduces Table 5 and Supplementary Table S1). The intervals follow McGraw and Wong (1996a, Psychological Methods 1 (1), 30–46, https://doi.org/10.1037/1082-989X.1.1.30), case 2A, with the correction in McGraw and Wong (1996b, Psychological Methods 1 (4), 390, https://doi.org/10.1037/1082-989X.1.4.390). They agree with the pingouin implementation to machine precision; pingouin is not needed to run the script |
 | Code.gs | Google Apps Script used in the rating workbook: bootstrap, split-half agreement, quadrant stability, sensitivity and bias tabs (seed 2026, 5,000 resamples) |
 | agpm_weight_sensitivity.py | Random-weight robustness analysis (10,000 Dirichlet draws, seed 2026) read from the anonymized workbook |
 | agpm_caps_sensitivity.py | Optional-element cap scenarios (Supplementary Table S5), computed from the ratings and instruments/AGPM_caps_classification.csv; writes agpm_caps_scenarios.csv |
@@ -59,11 +59,11 @@ python agpm_verify_aggregate.py
 python agpm_weight_sensitivity_aggregate.py
 ```
 
-These two scripts need only the files in this repository. The scripts in the run order below need the restricted rater-level workbook.
+These two scripts need only the files in this repository.
 
 ## Run order
 
-The seven scripts below need the restricted workbook AGPM_dataset_anonymized.xlsx, which is not in this repository.
+The scripts below use the restricted workbook AGPM_dataset_anonymized.xlsx, which is not included in this repository.
 
 ```
 pip install -r requirements.txt
