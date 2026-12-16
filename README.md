@@ -22,6 +22,8 @@ The assessment instrument comprises ten criteria with anchored five-point rating
 | agpm_robustness.py | Median aggregation, exclusion of G1 and G4, and alternative quadrant thresholds (2.75, 2.5, 3.25, 3.5) with bootstrap stability; writes agpm_robustness_scenarios.csv, agpm_threshold_stability_python.csv and the Python rows of agpm_threshold_stability_by_method.csv |
 | agpm_kibo_exclusion.py | Sensitivity analysis excluding KIBO (a method developed by the authors) from the comparative set, with the exact Wilcoxon test, the X-Y correlation, quadrant counts and ranking agreement; writes agpm_kibo_exclusion.csv |
 | agpm_kibo_exclusion.csv | Output of agpm_kibo_exclusion.py |
+| agpm_spearman_ci.py | 95% percentile intervals for Spearman's correlation between agility and governance: a rater-level bootstrap (5,000 resamples within groups, seed 2026) and an exploratory method-level bootstrap of the 20 paired scores (10,000 resamples). With agpm_reproduced_results.csv as input it computes the method-level interval only; writes agpm_spearman_ci.csv |
+| agpm_spearman_ci.csv | Output of agpm_spearman_ci.py |
 | AGPM_literature_screening_records.csv | The 276 unique records from the structured literature search, with results as of its closing date of 31 October 2026 (317 refined records, 41 duplicates removed, 36 across databases and 5 within a database), with the outcome for each (excluded at title and abstract, not retrieved, excluded at full text, or included), the criterion code and a short note |
 | AGPM_citation_audit.xlsx | Citation audit of the manuscript against the 276 screened records: 74 included studies, all cited in the main text and listed in Supplementary Table S3, and 202 screened-out records absent from the reference list |
 | AGPM_deduplication_map.csv | The original records that were merged (41 removed), with database, title, year and DOI, keyed by record_no of the screening file |
@@ -46,7 +48,7 @@ License: scripts under MIT (LICENSE), data and documentation under CC BY 4.0 (DA
 
 The questionnaire consent promised that findings would be presented in summary form. For this reason the rater-level ratings (AGPM_dataset_anonymized.xlsx, including participant roles and experience) are not published in this repository. This package contains the code, the assessment instrument and questionnaires, the evidence cards, and the aggregate results. Requests for access to the restricted rater-level workbook may be considered subject to the original consent conditions and applicable institutional requirements.
 
-Without the workbook, run `python agpm_verify_aggregate.py` to recompute the headline results, the KIBO exclusion and the exclusions of G1, G4 and both from agpm_method_results.csv, and `python agpm_weight_sensitivity_aggregate.py` for the random and extreme criterion weights. Reliability, bootstrap, split-half, leave-one-rater-out and cap analyses need the rater-level workbook.
+Without the workbook, run `python agpm_verify_aggregate.py` to recompute the headline results, the KIBO exclusion and the exclusions of G1, G4 and both from agpm_method_results.csv, and `python agpm_weight_sensitivity_aggregate.py` for the random and extreme criterion weights. `python agpm_spearman_ci.py agpm_reproduced_results.csv` reproduces the method-level interval for the agility-governance correlation. Reliability, bootstrap, split-half, leave-one-rater-out and cap analyses need the rater-level workbook.
 
 ## Quick start (public data)
 
@@ -71,6 +73,7 @@ python agpm_reliability.py AGPM_dataset_anonymized.xlsx
 python agpm_caps_sensitivity.py AGPM_dataset_anonymized.xlsx
 python agpm_robustness.py AGPM_dataset_anonymized.xlsx
 python agpm_kibo_exclusion.py AGPM_dataset_anonymized.xlsx
+python agpm_spearman_ci.py AGPM_dataset_anonymized.xlsx
 ```
 
 All scripts were run in a clean Python 3.13 virtual environment created with `pip install -r requirements.txt`, using the pinned library versions (pandas 3.0.5, numpy 2.5.3, scipy 1.18.1, openpyxl 3.1.5).

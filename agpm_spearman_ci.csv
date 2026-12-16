@@ -1,0 +1,4 @@
+analysis,rho,p_two_sided,n_methods,resamples,undefined,ci_low,ci_high,median
+point estimate,-0.0556,0.8158,20.0,,,,,
+rater-level bootstrap,,,,5000.0,0.0,-0.177,0.086,-0.056
+method-level bootstrap (exploratory),,,,10000.0,0.0,-0.453,0.335,-0.054
