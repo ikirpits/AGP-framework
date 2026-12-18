@@ -9,7 +9,7 @@ authors:
   - family-names: "Pachidis"
     given-names: "Theodore P."
     affiliation: "Department of Informatics, Democritus University of Thrace"
-repository-code: "https://github.com/ikirpits/AGPM"
+repository-code: "https://github.com/ikirpits/AGP-framework"
 license:
   - MIT
   - CC-BY-4.0

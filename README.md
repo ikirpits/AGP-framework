@@ -2,7 +2,7 @@
 
 Supporting material for "The agility-governance gap in software development methods: A multi-rater comparative assessment" (Journal of Systems and Software).
 
-The Agility-Governance Positioning (AGP) framework is a comparative assessment framework for examining the delivery agility and IS audit and governance capabilities prescribed by software development methods. It comprises conceptual foundations, an assessment instrument, a scoring and positioning model, and an application protocol. The repository retains its original AGPM name for continuity. It documents the AGP framework and its empirical application, including the AGP matrix.
+The Agility-Governance Positioning (AGP) framework is a comparative assessment framework for examining the delivery agility and IS audit and governance capabilities prescribed by software development methods. It comprises conceptual foundations, an assessment instrument, a scoring and positioning model, and an application protocol. File names keep the original AGPM prefix for continuity. It documents the AGP framework and its empirical application, including the AGP matrix.
 
 The assessment instrument comprises ten criteria with anchored five-point rating scales and is administered through questionnaires supported by standardized evidence cards. Within the scoring and positioning model, the AGP matrix represents method positions and their quadrant classifications. To support comparative ranking, the Governance-Agility Balance Score (GABS) combines the two dimension scores into a composite indicator using their harmonic mean.
 
@@ -16,9 +16,9 @@ The assessment instrument comprises ten criteria with anchored five-point rating
 | VERIFICATION.md | Step-by-step check of the headline results from the public files only, with the expected output of each command |
 | agpm_reproduce.py | Reproduces X, Y, GABS, quadrants, ranks, the Wilcoxon test and the X-Y Spearman correlation from the restricted anonymized workbook (see Data access) |
 | agpm_verify.py | Independent Python bootstrap (5,000 resamples) that cross-checks the GABS, X and Y intervals and rank limits produced by Code.gs, and writes agpm_quadrant_probabilities.csv |
-| agpm_reliability.py | Ordinal alpha, ICC(A,1) and ICC(A,k) with 95% confidence intervals, rater-pair agreement, split-half and leave-one-rater-out stability, from the anonymized workbook (reproduces Table 5 and Supplementary Table S1). The intervals follow McGraw and Wong (1996a, Psychological Methods 1 (1), 30–46, https://doi.org/10.1037/1082-989X.1.1.30), case 2A, with the correction in McGraw and Wong (1996b, Psychological Methods 1 (4), 390, https://doi.org/10.1037/1082-989X.1.4.390). They agree with the pingouin implementation to machine precision; pingouin is not needed to run the script |
+| agpm_reliability.py | Ordinal alpha, ICC(A,1) and ICC(A,k) with 95% confidence intervals, rater-pair agreement, split-half and leave-one-rater-out stability, from the restricted anonymized workbook (reproduces Table 5 and Supplementary Table S1). The intervals follow McGraw and Wong (1996a, Psychological Methods 1 (1), 30–46, https://doi.org/10.1037/1082-989X.1.1.30), case 2A, with the correction in McGraw and Wong (1996b, Psychological Methods 1 (4), 390, https://doi.org/10.1037/1082-989X.1.4.390). They agree with the pingouin implementation to machine precision; pingouin is not needed to run the script |
 | Code.gs | Google Apps Script used in the rating workbook: bootstrap, split-half agreement, quadrant stability, sensitivity and bias tabs (seed 2026, 5,000 resamples) |
-| agpm_weight_sensitivity.py | Random-weight robustness analysis (10,000 Dirichlet draws, seed 2026) read from the anonymized workbook |
+| agpm_weight_sensitivity.py | Random-weight robustness analysis (10,000 Dirichlet draws, seed 2026) read from the restricted anonymized workbook |
 | agpm_caps_sensitivity.py | Optional-element cap scenarios (Supplementary Table S5), computed from the ratings and instruments/AGPM_caps_classification.csv; writes agpm_caps_scenarios.csv |
 | agpm_robustness.py | Median aggregation, exclusion of G1 and G4, and alternative quadrant thresholds (2.75, 2.5, 3.25, 3.5) with bootstrap stability; writes agpm_robustness_scenarios.csv, agpm_threshold_stability_python.csv and the Python rows of agpm_threshold_stability_by_method.csv |
 | agpm_kibo_exclusion.py | Sensitivity analysis excluding KIBO (a method developed by the authors) from the comparative set, with the exact Wilcoxon test, the X-Y correlation, quadrant counts and ranking agreement; writes agpm_kibo_exclusion.csv |
@@ -58,9 +58,10 @@ Without the workbook, run `python agpm_verify_aggregate.py` to recompute the hea
 pip install -r requirements.txt
 python agpm_verify_aggregate.py
 python agpm_weight_sensitivity_aggregate.py
+python agpm_spearman_ci.py agpm_reproduced_results.csv
 ```
 
-These two scripts need only the files in this repository. VERIFICATION.md lists the expected output.
+These three commands need only the files in this repository. VERIFICATION.md lists the expected output.
 
 ## Run order
 
@@ -102,6 +103,6 @@ Quadrant stability is classified on unrounded shares and rounded only for presen
 
 ## Provenance
 
-- Ratings were collected with four online forms (Jotform: Groups A and B, sessions 1 and 2) and exported to a Google Sheet. The authors cleaned the data, applied the sample rules described in Section 4.4 of the manuscript and removed emails and free text to create the anonymized workbook (restricted).
-- The original analysis was run in Google Apps Script (Code.gs). The Python scripts in this package recompute the reported results from the anonymized workbook (restricted), and the authors ran them and compared the output with the manuscript.
+- Ratings were collected with four online forms (Jotform: Groups A and B, sessions 1 and 2) and exported to a Google Sheet. The authors cleaned the data, applied the sample rules described in Section 4.4 of the manuscript and removed emails and free text to create the restricted anonymized workbook.
+- The original analysis was run in Google Apps Script (Code.gs). The Python scripts in this package recompute the reported results from the restricted anonymized workbook, and the authors ran them and compared the output with the manuscript.
 - Generative AI tools (Claude) were used to help transfer the exports into the analysis workbook and to prepare scripts, figure files and this documentation, as declared in the manuscript. The authors ran and checked all outputs.
