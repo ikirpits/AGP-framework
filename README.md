@@ -13,7 +13,8 @@ The assessment instrument comprises ten criteria with anchored five-point rating
 | agpm_method_results.csv | Per-method results at full precision: mean score on each of the ten criteria, X (agility), Y (governance), GABS, rank, bootstrap limits and quadrant for the 20 methods |
 | agpm_weight_sensitivity_aggregate.py | Random (10,000 Dirichlet draws, seed 2026) and extreme criterion-weight analysis from the public criterion means. Gives the same results as agpm_weight_sensitivity.py on the restricted workbook |
 | agpm_verify_aggregate.py | Recomputes X, Y and GABS from the criterion means and the headline results (mean scores, gap, exact Wilcoxon test, Spearman correlation, quadrant counts, KIBO-exclusion sensitivity, exclusion of G1 and G4) from agpm_method_results.csv, without rater-level data |
-| agpm_reproduce.py | Reproduces X, Y, GABS, quadrants, ranks, the Wilcoxon test and the X-Y Spearman correlation from the rater-level workbook (restricted, see Data access) |
+| VERIFICATION.md | Step-by-step check of the headline results from the public files only, with the expected output of each command |
+| agpm_reproduce.py | Reproduces X, Y, GABS, quadrants, ranks, the Wilcoxon test and the X-Y Spearman correlation from the restricted anonymized workbook (see Data access) |
 | agpm_verify.py | Independent Python bootstrap (5,000 resamples) that cross-checks the GABS, X and Y intervals and rank limits produced by Code.gs, and writes agpm_quadrant_probabilities.csv |
 | agpm_reliability.py | Ordinal alpha, ICC(A,1) and ICC(A,k) with 95% confidence intervals, rater-pair agreement, split-half and leave-one-rater-out stability, from the anonymized workbook (reproduces Table 5 and Supplementary Table S1). The intervals follow McGraw and Wong (1996a, Psychological Methods 1 (1), 30–46, https://doi.org/10.1037/1082-989X.1.1.30), case 2A, with the correction in McGraw and Wong (1996b, Psychological Methods 1 (4), 390, https://doi.org/10.1037/1082-989X.1.4.390). They agree with the pingouin implementation to machine precision; pingouin is not needed to run the script |
 | Code.gs | Google Apps Script used in the rating workbook: bootstrap, split-half agreement, quadrant stability, sensitivity and bias tabs (seed 2026, 5,000 resamples) |
@@ -47,9 +48,9 @@ License: scripts under MIT (LICENSE), data and documentation under CC BY 4.0 (DA
 
 ## Data access
 
-The questionnaire consent promised that findings would be presented in summary form. For this reason the rater-level ratings (AGPM_dataset_anonymized.xlsx, including participant roles and experience) are not published in this repository. This package contains the code, the assessment instrument and questionnaires, the evidence cards, and the aggregate results. Requests for access to the restricted rater-level workbook may be considered subject to the original consent conditions and applicable institutional requirements.
+The questionnaire consent promised that findings would be presented in summary form. For this reason the rater-level ratings (AGPM_dataset_anonymized.xlsx, including participant roles and experience) are not published in this repository. This package contains the code, the assessment instrument and questionnaires, the evidence cards, and the aggregate results. Requests for access to the restricted anonymized workbook may be considered subject to the original consent conditions and applicable institutional requirements.
 
-Without the workbook, run `python agpm_verify_aggregate.py` to recompute the headline results, the KIBO exclusion and the exclusions of G1, G4 and both from agpm_method_results.csv, and `python agpm_weight_sensitivity_aggregate.py` for the random and extreme criterion weights. `python agpm_spearman_ci.py agpm_reproduced_results.csv` reproduces the method-level interval for the agility-governance correlation. Reliability, bootstrap, split-half, leave-one-rater-out and cap analyses need the rater-level workbook.
+Without the workbook, run `python agpm_verify_aggregate.py` to recompute the headline results, the KIBO exclusion and the exclusions of G1, G4 and both from agpm_method_results.csv, and `python agpm_weight_sensitivity_aggregate.py` for the random and extreme criterion weights. `python agpm_spearman_ci.py agpm_reproduced_results.csv` reproduces the method-level interval for the agility-governance correlation. Reliability, bootstrap, split-half, leave-one-rater-out and cap analyses need the restricted anonymized workbook.
 
 ## Quick start (public data)
 
@@ -59,7 +60,7 @@ python agpm_verify_aggregate.py
 python agpm_weight_sensitivity_aggregate.py
 ```
 
-These two scripts need only the files in this repository.
+These two scripts need only the files in this repository. VERIFICATION.md lists the expected output.
 
 ## Run order
 
