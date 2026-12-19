@@ -1,5 +1,5 @@
-"""Independent check of the AGPM bootstrap (Google Sheet, tab 3 Bootstrap).
-Usage: python agpm_verify.py AGPM_dataset_anonymized.xlsx [seed]
+"""Independent check of the AGP bootstrap (Google Sheet, tab 3 Bootstrap).
+Usage: python agp_verify.py AGP_dataset_anonymized.xlsx [seed]
 Re-computes GABS 95% limits and lower and upper percentile rank (2.5th and 97.5th) from the ratings (raters resampled with
 replacement within each group, both sessions kept together, 5,000 resamples) and prints the
 difference from the values in the Sheet (SHEET below, taken from tabs 3 and 4 after the recalculation of 25/11/2026 (Code.gs, seed 2026)).
@@ -110,5 +110,5 @@ qp=pd.DataFrame({'method':methods,'point_quadrant':[base[mi[m]] for m in methods
 for q in names: qp['P('+q+')']=[round(float((Q[:,mi[m]]==q).mean()),4) for m in methods]
 qp['P(point quadrant)']=[round(float((Q[:,mi[m]]==base[mi[m]]).mean()),4) for m in methods]
 print(); print(qp.to_string(index=False))
-qp.to_csv('agpm_quadrant_probabilities.csv',index=False)
-print('written agpm_quadrant_probabilities.csv (seed',int(sys.argv[2]) if len(sys.argv)>2 else 1,')')
+qp.to_csv('agp_quadrant_probabilities.csv',index=False)
+print('written agp_quadrant_probabilities.csv (seed',int(sys.argv[2]) if len(sys.argv)>2 else 1,')')

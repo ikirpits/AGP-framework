@@ -13,10 +13,10 @@ Tested with Python 3.13, pandas 3.0.5, numpy 2.5.3, scipy 1.18.1 and openpyxl 3.
 ## 1. Mean scores, gap, Wilcoxon test, correlation and quadrants
 
 ```
-python agpm_verify_aggregate.py
+python agp_verify_aggregate.py
 ```
 
-The script recomputes X, Y and GABS from the criterion means in agpm_method_results.csv and checks them against the values stored in the file. Expected output:
+The script recomputes X, Y and GABS from the criterion means in agp_method_results.csv and checks them against the values stored in the file. Expected output:
 
 ```
 All methods: n=20 X=3.4109 Y=2.6649 gap=-0.7459 Wilcoxon W=32 exact p=0.00486 lower on governance=14/20 Spearman=-0.056 (p=0.8158)
@@ -32,7 +32,7 @@ The gap is Y minus X (governance minus agility).
 ## 2. Criterion-weight sensitivity
 
 ```
-python agpm_weight_sensitivity_aggregate.py
+python agp_weight_sensitivity_aggregate.py
 ```
 
 Uses 10,000 Dirichlet weight draws (seed 2026). Expected key values:
@@ -44,7 +44,7 @@ Uses 10,000 Dirichlet weight draws (seed 2026). Expected key values:
 ## 3. Method-level interval for the agility-governance correlation
 
 ```
-python agpm_spearman_ci.py agpm_reproduced_results.csv
+python agp_spearman_ci.py agp_reproduced_results.csv
 ```
 
 Expected output: point estimate rho = -0.0556 (p = 0.8158), exploratory method-level bootstrap interval from -0.453 to 0.335 (10,000 resamples). The rater-level interval (-0.18 to 0.09) needs the restricted anonymized workbook.

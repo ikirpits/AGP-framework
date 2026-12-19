@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-AGPM primary results from the anonymized dataset.
+AGP primary results from the anonymized dataset.
 
 Usage
-    python agpm_reproduce.py AGPM_dataset_anonymized.xlsx
+    python agp_reproduce.py AGP_dataset_anonymized.xlsx
 
 Needs: pandas, numpy, scipy, openpyxl
 
@@ -16,8 +16,8 @@ Reads the tab Ratings_long and reproduces
      approximation) and the Spearman correlation between X and Y.
   3. Reliability summaries are in the manuscript (Section 5.1) and Supplementary Table S1.
 
-Prints the results and writes agpm_reproduced_results.csv next to the input file.
-The bootstrap intervals are checked by agpm_verify.py (independent Python implementation)
+Prints the results and writes agp_reproduced_results.csv next to the input file.
+The bootstrap intervals are checked by agp_verify.py (independent Python implementation)
 against the Google Apps Script in Code.gs.
 """
 import sys
@@ -57,4 +57,4 @@ wn = wilcoxon(r.Y, r.X, method="approx")
 print(f"Wilcoxon normal approximation: p = {wn.pvalue:.4f}")
 rho, p = spearmanr(r.X, r.Y)
 print(f"Spearman X-Y across methods: rho = {rho:.4f}, p = {p:.4f}")
-r.round(6).to_csv(src.with_name("agpm_reproduced_results.csv"))
+r.round(6).to_csv(src.with_name("agp_reproduced_results.csv"))

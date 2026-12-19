@@ -1,15 +1,15 @@
-"""Check the headline AGPM results from the public aggregate file, without rater-level data.
-Usage: python agpm_verify_aggregate.py [agpm_method_results.csv]
-agpm_method_results.csv holds the mean score of every method on the ten criteria (A1 to A5, G1 to G5)
+"""Check the headline AGP results from the public aggregate file, without rater-level data.
+Usage: python agp_verify_aggregate.py [agp_method_results.csv]
+agp_method_results.csv holds the mean score of every method on the ten criteria (A1 to A5, G1 to G5)
 at full precision, together with X, Y, GABS and the bootstrap limits. From the criterion means this
 script recomputes X, Y and GABS and checks them against the file, then reports the mean scores and gap,
 the exact Wilcoxon signed-rank test, the Spearman correlation, the quadrant counts, the KIBO-exclusion
-sensitivity and the exclusion of G1 and G4 (scenario of agpm_robustness.py).
+sensitivity and the exclusion of G1 and G4 (scenario of agp_robustness.py).
 The rater-level ratings are not part of the public package (see README), so reliability, bootstrap,
 split-half, leave-one-rater-out and cap analyses cannot be run from this file."""
 import sys, numpy as np, pandas as pd
 from scipy.stats import wilcoxon, spearmanr
-d = pd.read_csv(sys.argv[1] if len(sys.argv) > 1 else "agpm_method_results.csv")
+d = pd.read_csv(sys.argv[1] if len(sys.argv) > 1 else "agp_method_results.csv")
 A = [f"A{i}" for i in range(1, 6)]; G = [f"G{i}" for i in range(1, 6)]
 def quad(x, y):
     return np.where(x >= 3, np.where(np.round(y, 9) >= 3, "Integrated Frontier", "Agile-First"),

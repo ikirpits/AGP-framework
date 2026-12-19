@@ -1,4 +1,4 @@
-# AGPM questionnaire instruments
+# AGP questionnaire instruments
 
 Text of the four rating forms used in the study (Group A and Group B, session 1 on delivery agility A1 to A5, session 2 on audit and governance G1 to G5), extracted from the Jotform forms. No responses, emails or participant data are included.
 
@@ -158,4 +158,4 @@ Note shown to raters: Choose the highest level whose description is fully met. I
 
 Rating item for each method and criterion: single choice 1 to 5, labelled "<Method> (<criterion code>)", shown beneath the evidence card.
 
-Evidence cards: see AGPM_evidence_cards.csv (200 distinct cards: 20 methods x 10 criteria).
+Evidence cards: see AGP_evidence_cards.csv (200 distinct cards: 20 methods x 10 criteria).

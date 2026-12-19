@@ -1,25 +1,25 @@
 """
-Random and extreme criterion-weight sensitivity of the AGPM results.
+Random and extreme criterion-weight sensitivity of the AGP results.
 
 Usage
-    python agpm_weight_sensitivity.py AGPM_dataset_anonymized.xlsx
+    python agp_weight_sensitivity_aggregate.py [agp_method_results.csv]
 
-Needs: pandas, numpy, scipy, openpyxl
+Needs: pandas, numpy, scipy
 
-Reads the tab Ratings_long, builds the criterion means per method (mean of the group means for
-Waterfall and Scrum, which were rated in both groups), draws 10,000 random weight sets per axis from a
+Reads the public criterion means per method (agp_method_results.csv, no rater-level data needed; for
+Waterfall and Scrum, rated in both groups, the means are the mean of the group means), draws 10,000 random weight sets per axis from a
 flat Dirichlet distribution (seed 2026) and reports the stability of the gap, ranking and quadrants.
 Also evaluates the 25 combinations with all weight on one criterion per axis.
-Writes agpm_weight_sensitivity_results.json next to the input file.
+Gives the same results as agp_weight_sensitivity.py run on the restricted rater-level workbook.
+Writes agp_weight_sensitivity_results.json next to the input file.
 """
 import sys, json
 import numpy as np
 from scipy.stats import spearmanr, wilcoxon
 from pathlib import Path
 import pandas as pd
-src = Path(sys.argv[1])
-L = pd.read_excel(src, "Ratings_long")
-cm = L.groupby(["method", "group", "criterion"]).score.mean().groupby(["method", "criterion"]).mean().unstack("criterion")
+src = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("agp_method_results.csv")
+cm = pd.read_csv(src).set_index("method")
 M = sorted(cm.index)
 A = cm.loc[M, ["A1", "A2", "A3", "A4", "A5"]].to_numpy()
 G = cm.loc[M, ["G1", "G2", "G3", "G4", "G5"]].to_numpy()
@@ -66,4 +66,4 @@ for i in range(5):
 ex=np.array([(e[0],e[1],e[3],e[4]) for e in ex]); 
 print('extreme rho min/med',ex[:,0].min(),np.median(ex[:,0]),'nq max',ex[:,1].max(),'gap range',ex[:,2].min(),ex[:,2].max(),'p max',ex[:,3].max())
 print('top by extreme:',sorted(set(e for e in [M[np.argmax(run(np.eye(5)[i],np.eye(5)[k])[2])] for i in range(5) for k in range(5)])))
-json.dump(dict(res=res,per=per,ex=[float(ex[:,0].min()),float(np.median(ex[:,0])),int(ex[:,1].max()),float(ex[:,2].min()),float(ex[:,2].max()),float(ex[:,3].max())]),open(src.with_name('agpm_weight_sensitivity_results.json'),'w'))
+json.dump(dict(res=res,per=per,ex=[float(ex[:,0].min()),float(np.median(ex[:,0])),int(ex[:,1].max()),float(ex[:,2].min()),float(ex[:,2].max()),float(ex[:,3].max())]),open(src.with_name('agp_weight_sensitivity_results.json'),'w'))
