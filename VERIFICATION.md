@@ -49,6 +49,14 @@ python agp_spearman_ci.py agp_reproduced_results.csv
 
 Expected output: point estimate rho = -0.0556 (p = 0.8158), exploratory method-level bootstrap interval from -0.453 to 0.335 (10,000 resamples). The rater-level interval (-0.18 to 0.09) needs the restricted anonymized workbook.
 
+## Figure generation (not a statistical check)
+
+```
+python AGP_Fig5_make_figure.py AGP_Fig5_GABS.xlsx AGP_Fig5_GABS
+```
+
+Draws Fig. 5 from AGP_Fig5_GABS.xlsx. It reads the plotted scores and intervals from the workbook and computes no statistic, so it is not one of the verification commands above.
+
 ## What needs the restricted workbook
 
 Reliability (alpha, ICC), the rater-level bootstrap, split-half and leave-one-rater-out stability, and the cap scenarios need the restricted anonymized workbook. Their outputs are included as CSV files (see the Files table in README.md).

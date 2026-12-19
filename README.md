@@ -41,6 +41,7 @@ The assessment instrument comprises ten criteria with anchored five-point rating
 | AGP_Fig1_framework.pptx, AGP_Fig1_framework.svg, AGP_Fig1_framework.png | Fig. 1 of the manuscript: the AGP framework architecture and the AGP matrix (editable PowerPoint source, vector and 600 dpi versions). Contains no data |
 | AGP_Fig3_rater_profile.xlsx | Rater profile by questionnaire group (academic background, experience, role) with the native Excel chart behind Fig. 3. Aggregate counts only, as in Supplementary Table S4 |
 | AGP_Fig4_positioning_matrix.xlsx, AGP_Fig5_GABS.xlsx, AGP_Fig6_heatmap.xlsx | Native Excel versions of the AGP matrix (Fig. 4), the GABS ranking figure (Fig. 5) and the criterion heatmap (Fig. 6), with the criterion means and formulas behind them (rater-level ratings removed) |
+| AGP_Fig5_make_figure.py | Draws Fig. 5 (GABS rankings) from AGP_Fig5_GABS.xlsx and writes PNG (600 dpi), PDF and SVG at the size of the manuscript figure; reports the font used |
 | instruments/ | Text of the four questionnaire forms (Groups A and B, sessions 1 and 2: consent, instructions, scales, item structure), the 200 evidence cards with sources (AGP_evidence_cards.csv) and the author classification of the 80 governance cells as prescribed, optional or tailorable (AGP_caps_classification.csv, with the basis and the card sources). Extracted from the Jotforms. No responses or emails |
 | Agility_criteria_cards.pptx, Governance_criteria_cards.pptx | The anchored five-point rating scales of the ten criteria shown to raters. The 200 method-specific evidence cards are in instruments/AGP_evidence_cards.csv |
 
@@ -79,9 +80,17 @@ python agp_kibo_exclusion.py AGP_dataset_anonymized.xlsx
 python agp_spearman_ci.py AGP_dataset_anonymized.xlsx
 ```
 
-All scripts were run in a clean Python 3.13 virtual environment created with `pip install -r requirements.txt`, using the pinned library versions (pandas 3.0.5, numpy 2.5.3, scipy 1.18.1, openpyxl 3.1.5).
+All scripts were run in a clean Python 3.13 virtual environment created with `pip install -r requirements.txt`, using the pinned library versions (pandas 3.0.5, numpy 2.5.3, scipy 1.18.1, openpyxl 3.1.5). The figure script was tested with matplotlib 3.11.2.
 
 Expected primary results: mean X 3.4109, mean Y 2.6649, mean gap -0.7459 (convention: gap = Y - X, governance minus agility), Wilcoxon exact p = 0.00486 (W = 32), normal approximation p = 0.0064, Spearman rho = -0.0556 (p = 0.8158). SAFe ranks first (GABS 3.898), DevOps second, KIBO third. FDD (2.7777) ranks 10 and Kanban (2.7775) ranks 11, using unrounded GABS.
+
+## Figure generation (separate from the statistical verification)
+
+```
+python AGP_Fig5_make_figure.py AGP_Fig5_GABS.xlsx AGP_Fig5_GABS --strict
+```
+
+Draws Fig. 5 from the data in AGP_Fig5_GABS.xlsx. The script prints the font it used. With --strict it stops unless that font is Times New Roman. It reproduces the figure and does not recompute any statistic.
 
 ## Notes
 
