@@ -8,7 +8,7 @@ The checks below use only the files in this repository. They do not need the res
 pip install -r requirements.txt
 ```
 
-Tested with Python 3.13, pandas 3.0.5, numpy 2.5.3, scipy 1.18.1 and openpyxl 3.1.5.
+Statistical commands tested with Python 3.13, pandas 3.0.5, numpy 2.5.3, scipy 1.18.1 and openpyxl 3.1.5. The figure script (AGP_Fig5_make_figure.py) was tested with matplotlib 3.11.2 and openpyxl 3.1.5.
 
 ## 1. Mean scores, gap, Wilcoxon test, correlation and quadrants
 

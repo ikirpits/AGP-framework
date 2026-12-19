@@ -3,10 +3,11 @@
 Usage:
     python AGP_Fig5_make_figure.py AGP_Fig5_GABS.xlsx AGP_Fig5_GABS [--strict]
 
-Writes AGP_Fig5_GABS.png (600 dpi), AGP_Fig5_GABS.pdf and AGP_Fig5_GABS.svg (vector),
+Writes AGP_Fig5_GABS.png (600 dpi), AGP_Fig5_GABS.pdf (fonts embedded) and AGP_Fig5_GABS.svg
+(text as vector outlines, so it looks the same without the font installed),
 all at 7.4 x 6.4 inches, the physical size of the original figure (1480 x 1280 px at 200 dpi).
-The script prints the font file that Matplotlib actually used. With --strict it stops
-with an error unless that font is Times New Roman.
+The script prints the font files that Matplotlib actually used for regular and bold text.
+With --strict it stops with an error unless both are Times New Roman.
 Requires openpyxl and matplotlib (see requirements.txt).
 """
 import sys
@@ -25,12 +26,16 @@ for suffix in ('.png', '.pdf', '.svg'):
 
 plt.rcParams.update({'font.family': 'serif',
                      'font.serif': ['Times New Roman', 'Liberation Serif'],
-                     'svg.fonttype': 'none', 'pdf.fonttype': 42})
-used = fm.findfont(fm.FontProperties(family='serif'))
-used_name = fm.FontProperties(fname=used).get_name()
-print('Font used:', used_name, '(' + used + ')')
-if used_name != 'Times New Roman':
-    msg = 'Times New Roman is not installed here, so a substitute was used.'
+                     'svg.fonttype': 'path', 'pdf.fonttype': 42})
+bad = []
+for weight in ('normal', 'bold'):
+    used = fm.findfont(fm.FontProperties(family='serif', weight=weight))
+    used_name = fm.FontProperties(fname=used).get_name()
+    print('Font used (' + weight + '):', used_name, '(' + used + ')')
+    if used_name != 'Times New Roman':
+        bad.append(weight)
+if bad:
+    msg = 'Times New Roman (' + ' and '.join(bad) + ') is not installed here, so a substitute was used.'
     if strict:
         sys.exit('ERROR: ' + msg)
     print('WARNING:', msg)
