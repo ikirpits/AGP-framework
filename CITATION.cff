@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this package, please cite it as below. Code is licensed under MIT (LICENSE). Data, instruments and documentation are licensed under CC BY 4.0 (DATA_LICENSE.md)."
-title: "Supplementary material and data package: The agility-governance gap in software development methods"
+title: 'Supplementary material, data and code for "The AGP framework: A multi-rater assessment of prescribed agility and governance in software development methods"'
 type: dataset
 authors:
   - family-names: "Kirpitsas"

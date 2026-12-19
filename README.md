@@ -1,6 +1,6 @@
 # AGP data and code package
 
-Supporting material for "The agility-governance gap in software development methods: A multi-rater comparative assessment" (Journal of Systems and Software).
+Supporting material for "The AGP framework: A multi-rater assessment of prescribed agility and governance in software development methods" (Journal of Systems and Software).
 
 The Agility-Governance Positioning (AGP) framework is a comparative assessment framework for examining the delivery agility and IS audit and governance capabilities prescribed by software development methods. It comprises conceptual foundations, an assessment instrument, a scoring and positioning model, and an application protocol. It documents the AGP framework and its empirical application, including the AGP matrix.
 
@@ -41,7 +41,7 @@ The assessment instrument comprises ten criteria with anchored five-point rating
 | AGP_Fig1_framework.pptx, AGP_Fig1_framework.svg, AGP_Fig1_framework.png | Fig. 1 of the manuscript: the AGP framework architecture and the AGP matrix (editable PowerPoint source, vector and 600 dpi versions). Contains no data |
 | AGP_Fig3_rater_profile.xlsx | Rater profile by questionnaire group (academic background, experience, role) with the native Excel chart behind Fig. 3. Aggregate counts only, as in Supplementary Table S4 |
 | AGP_Fig4_positioning_matrix.xlsx, AGP_Fig5_GABS.xlsx, AGP_Fig6_heatmap.xlsx | Native Excel versions of the AGP matrix (Fig. 4), the GABS ranking figure (Fig. 5) and the criterion heatmap (Fig. 6), with the criterion means and formulas behind them (rater-level ratings removed) |
-| AGP_Fig5_make_figure.py | Draws Fig. 5 (GABS rankings) from AGP_Fig5_GABS.xlsx and writes PNG (600 dpi), PDF and SVG at the size of the manuscript figure; reports the font used |
+| AGP_Fig5_make_figure.py | Draws Fig. 5 (GABS rankings) from AGP_Fig5_GABS.xlsx and writes PNG (600 dpi), PDF and SVG at the size of the manuscript figure; reports the fonts used for regular and bold text |
 | instruments/ | Text of the four questionnaire forms (Groups A and B, sessions 1 and 2: consent, instructions, scales, item structure), the 200 evidence cards with sources (AGP_evidence_cards.csv) and the author classification of the 80 governance cells as prescribed, optional or tailorable (AGP_caps_classification.csv, with the basis and the card sources). Extracted from the Jotforms. No responses or emails |
 | Agility_criteria_cards.pptx, Governance_criteria_cards.pptx | The anchored five-point rating scales of the ten criteria shown to raters. The 200 method-specific evidence cards are in instruments/AGP_evidence_cards.csv |
 
@@ -90,7 +90,7 @@ Expected primary results: mean X 3.4109, mean Y 2.6649, mean gap -0.7459 (conven
 python AGP_Fig5_make_figure.py AGP_Fig5_GABS.xlsx AGP_Fig5_GABS --strict
 ```
 
-Draws Fig. 5 from the data in AGP_Fig5_GABS.xlsx. The script prints the font it used. With --strict it stops unless that font is Times New Roman. It reproduces the figure and does not recompute any statistic.
+Draws Fig. 5 from the data in AGP_Fig5_GABS.xlsx. The script reports the fonts resolved for regular and bold text. With `--strict`, execution stops unless both are Times New Roman. It reproduces the figure and does not recompute any statistic.
 
 ## Notes
 
@@ -107,7 +107,6 @@ Draws Fig. 5 from the data in AGP_Fig5_GABS.xlsx. The script prints the font it 
 Structured literature search: the result counts are in Fig. 2 of the manuscript, and the search expressions and the list of included studies are in the supplementary material (Section S2 and Supplementary Table S3). AGP_literature_screening_records.csv lists every unique record with its outcome: 276 records screened, 114 excluded at title and abstract, 162 reports sought for full-text retrieval, 66 not retrieved, 96 assessed, 22 excluded at full text (EC1 7, EC2 8, EC3 5, not in English 2) and 74 included. This list belongs to the structured literature search, with results as of its closing date of 31 October 2026. It is separate from the method-specific documentary sources of the evidence cards (instruments/AGP_evidence_cards.csv).
 
 Reproduced from the restricted workbook with the scripts in this package (the headline results can also be checked from the public aggregate file): X, Y, GABS, ranks, quadrants, Wilcoxon and Spearman tests, panel-level and criterion-level alpha and ICC, pairwise agreement, bootstrap intervals and quadrant probabilities, split-half and leave-one-rater-out stability, random and extreme criterion weights, and the optional-element cap scenarios, median aggregation, the exclusion of G1 and G4, the alternative quadrant thresholds, and the exclusion of KIBO from the comparative set.
-Still requiring the original rating workbook (Code.gs reads a private tab with emails): the exploratory governance-expertise comparison, which is not reproducible from the aggregate files because the participant attributes needed to identify the specialist subgroup are withheld to protect confidentiality.
 Quadrant stability is classified on unrounded shares and rounded only for presentation. Code.gs stores the exact share of the 5,000 resamples (seed 2026). The counts of methods with at least 90 percent stability are 18, 18, 16, 15 and 16 at 3.0, 2.75, 2.5, 3.25 and 3.5 in both Code.gs and agp_robustness.py, as reported in the manuscript. At 3.25, PRINCE2 Agile is just below the line (89.98 percent in Code.gs, 89.76 percent in Python).
 
 ## Provenance
