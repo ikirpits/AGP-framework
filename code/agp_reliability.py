@@ -1,5 +1,5 @@
 """Inter-rater reliability for the AGP ratings, computed from the anonymized dataset.
-Usage: python agp_reliability.py AGP_dataset_anonymized.xlsx [seed]
+Usage: python code/agp_reliability.py AGP_dataset_anonymized.xlsx [seed]
 
 Outputs (printed, and written next to the script):
   Supplementary_Table_S1_criterion_level.csv   Supplementary Table S1 (per group and criterion), with ICC 95% CIs
@@ -27,6 +27,13 @@ Definitions
     interprets the aggregated ratings."""
 import sys, itertools, numpy as np, pandas as pd
 from scipy.stats import spearmanr, f as fdist
+
+# Paths (RR50 folder layout): inputs default to the package folders, outputs go to ./reproduced
+# (or the folder named in the AGP_OUTPUT environment variable), so the published files in results/ stay unchanged.
+import os as _os
+from pathlib import Path as _Path
+ROOT = _Path(__file__).resolve().parent.parent
+OUTDIR = _Path(_os.environ.get('AGP_OUTPUT', 'reproduced')); OUTDIR.mkdir(parents=True, exist_ok=True)
 
 SRC = sys.argv[1] if len(sys.argv) > 1 else 'AGP_dataset_anonymized.xlsx'
 SEED = int(sys.argv[2]) if len(sys.argv) > 2 else 2026
@@ -106,7 +113,7 @@ for g, dg in L.groupby('group'):
                       round(c1[0], 3), round(c1[1], 3), round(ck[0], 3), round(ck[1], 3)])
 S1 = pd.DataFrame(rows, columns=['Group', 'Criterion', 'Raters', 'Ordinal alpha', 'Same score (%)', 'Within 1 point (%)', 'ICC(A,1)', 'ICC(A,k)', 'ICC(A,1) CI low', 'ICC(A,1) CI high', 'ICC(A,k) CI low', 'ICC(A,k) CI high'])
 P = pd.DataFrame(panel, columns=['Group', 'Dimension', 'Raters', 'Alpha targets', 'ICC targets', 'Ordinal alpha', 'ICC(A,1)', 'ICC(A,k)', 'ICC(A,1) CI low', 'ICC(A,1) CI high', 'ICC(A,k) CI low', 'ICC(A,k) CI high'])
-S1.to_csv('Supplementary_Table_S1_criterion_level.csv', index=False); P.to_csv('agp_reliability_panel_level.csv', index=False)
+S1.to_csv(OUTDIR / 'Supplementary_Table_S1_criterion_level.csv', index=False); P.to_csv(OUTDIR / 'agp_reliability_panel_level.csv', index=False)
 print(S1.to_string(index=False)); print(); print(P.to_string(index=False))
 print('\nCriterion-level ordinal alpha range', S1['Ordinal alpha'].min(), 'to', S1['Ordinal alpha'].max(),
       '| criteria with alpha >= 0.667:', int((S1['Ordinal alpha'] >= 0.667).sum()), 'of', len(S1), '| >= 0.80:', int((S1['Ordinal alpha'] >= 0.80).sum()))

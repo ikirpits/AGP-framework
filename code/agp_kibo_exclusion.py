@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Sensitivity analysis excluding KIBO (the authors' own method) from the comparative set.
-Usage: python agp_kibo_exclusion.py AGP_dataset_anonymized.xlsx
+Usage: python code/agp_kibo_exclusion.py AGP_dataset_anonymized.xlsx
 Method-level scores follow agp_robustness.py (all ratings of an axis stacked within a group, group means averaged for
 methods rated in both groups). The primary results are recomputed first as a check, then KIBO is removed and the
 agility-governance gap, the exact Wilcoxon signed-rank test (X versus Y), the Spearman correlation between X and Y,
@@ -8,6 +8,13 @@ the quadrant counts at the 3.0 threshold and the GABS ranking of the remaining 1
 Writes agp_kibo_exclusion.csv."""
 import sys, numpy as np, pandas as pd
 from scipy.stats import spearmanr, wilcoxon
+
+# Paths (RR50 folder layout): inputs default to the package folders, outputs go to ./reproduced
+# (or the folder named in the AGP_OUTPUT environment variable), so the published files in results/ stay unchanged.
+import os as _os
+from pathlib import Path as _Path
+ROOT = _Path(__file__).resolve().parent.parent
+OUTDIR = _Path(_os.environ.get('AGP_OUTPUT', 'reproduced')); OUTDIR.mkdir(parents=True, exist_ok=True)
 SRC = sys.argv[1] if len(sys.argv) > 1 else 'AGP_dataset_anonymized.xlsx'
 OWN = 'KIBO'
 L = pd.read_excel(SRC, 'Ratings_long')
@@ -43,4 +50,4 @@ ex['spearman_gabs_vs_full'] = round(float(spearmanr(g0[idx], g1)[0]), 3)
 ex['quadrant_changes_vs_full'] = int((q0[idx] != q1).sum())
 full['spearman_gabs_vs_full'] = ''; full['quadrant_changes_vs_full'] = ''
 R = pd.DataFrame([full, ex]).T; print(R.to_string(header=False))
-pd.DataFrame([full, ex]).to_csv('agp_kibo_exclusion.csv', index=False)
+pd.DataFrame([full, ex]).to_csv(OUTDIR / 'agp_kibo_exclusion.csv', index=False)

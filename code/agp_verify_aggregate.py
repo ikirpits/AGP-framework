@@ -1,5 +1,5 @@
 """Check the headline AGP results from the public aggregate file, without rater-level data.
-Usage: python agp_verify_aggregate.py [agp_method_results.csv]
+Usage: python code/agp_verify_aggregate.py [results/agp_method_results.csv]
 agp_method_results.csv holds the mean score of every method on the ten criteria (A1 to A5, G1 to G5)
 at full precision, together with X, Y, GABS and the bootstrap limits. From the criterion means this
 script recomputes X, Y and GABS and checks them against the file, then reports the mean scores and gap,
@@ -9,7 +9,14 @@ The rater-level ratings are not part of the public package (see README), so reli
 split-half, leave-one-rater-out and cap analyses cannot be run from this file."""
 import sys, numpy as np, pandas as pd
 from scipy.stats import wilcoxon, spearmanr
-d = pd.read_csv(sys.argv[1] if len(sys.argv) > 1 else "agp_method_results.csv")
+
+# Paths (RR50 folder layout): inputs default to the package folders, outputs go to ./reproduced
+# (or the folder named in the AGP_OUTPUT environment variable), so the published files in results/ stay unchanged.
+import os as _os
+from pathlib import Path as _Path
+ROOT = _Path(__file__).resolve().parent.parent
+OUTDIR = _Path(_os.environ.get('AGP_OUTPUT', 'reproduced')); OUTDIR.mkdir(parents=True, exist_ok=True)
+d = pd.read_csv(sys.argv[1] if len(sys.argv) > 1 else ROOT / "results" / "agp_method_results.csv")
 A = [f"A{i}" for i in range(1, 6)]; G = [f"G{i}" for i in range(1, 6)]
 def quad(x, y):
     return np.where(x >= 3, np.where(np.round(y, 9) >= 3, "Integrated Frontier", "Agile-First"),

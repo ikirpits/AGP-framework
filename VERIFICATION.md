@@ -1,6 +1,6 @@
 # Verifying the headline results from the public files
 
-The checks below use only the files in this repository. They do not need the restricted anonymized workbook. Rater-level ratings are not part of this package (see Data access in README.md).
+The checks below use only the files in this package. They do not need the restricted anonymized workbook. Run every command from the top folder of the package. Outputs are written to a folder named reproduced, so the published files in results/ stay unchanged. Rater-level ratings are not part of this package (see Data access in [README.md](README.md)).
 
 ## Setup
 
@@ -8,15 +8,15 @@ The checks below use only the files in this repository. They do not need the res
 pip install -r requirements.txt
 ```
 
-Statistical commands tested with Python 3.13, pandas 3.0.5, numpy 2.5.3, scipy 1.18.1 and openpyxl 3.1.5. The figure script (AGP_Fig5_make_figure.py) was tested with matplotlib 3.11.2 and openpyxl 3.1.5.
+Statistical commands tested with Python 3.13, pandas 3.0.5, numpy 2.5.3, scipy 1.18.1 and openpyxl 3.1.5. The figure script (figures/AGP_Fig5_make_figure.py) was tested with matplotlib 3.11.2 and openpyxl 3.1.5.
 
 ## 1. Mean scores, gap, Wilcoxon test, correlation and quadrants
 
 ```
-python agp_verify_aggregate.py
+python code/agp_verify_aggregate.py
 ```
 
-The script recomputes X, Y and GABS from the criterion means in agp_method_results.csv and checks them against the values stored in the file. Expected output:
+The script recomputes X, Y and GABS from the criterion means in results/agp_method_results.csv and checks them against the values stored in the file. Expected output:
 
 ```
 All methods: n=20 X=3.4109 Y=2.6649 gap=-0.7459 Wilcoxon W=32 exact p=0.00486 lower on governance=14/20 Spearman=-0.056 (p=0.8158)
@@ -32,7 +32,7 @@ The gap is Y minus X (governance minus agility).
 ## 2. Criterion-weight sensitivity
 
 ```
-python agp_weight_sensitivity_aggregate.py
+python code/agp_weight_sensitivity_aggregate.py
 ```
 
 Uses 10,000 Dirichlet weight draws (seed 2026). Expected key values:
@@ -44,7 +44,7 @@ Uses 10,000 Dirichlet weight draws (seed 2026). Expected key values:
 ## 3. Method-level interval for the agility-governance correlation
 
 ```
-python agp_spearman_ci.py agp_reproduced_results.csv
+python code/agp_spearman_ci.py results/agp_reproduced_results.csv
 ```
 
 Expected output: point estimate rho = -0.0556 (p = 0.8158), exploratory method-level bootstrap interval from -0.453 to 0.335 (10,000 resamples). The rater-level interval (-0.18 to 0.09) needs the restricted anonymized workbook.
@@ -52,11 +52,19 @@ Expected output: point estimate rho = -0.0556 (p = 0.8158), exploratory method-l
 ## Figure generation (not a statistical check)
 
 ```
-python AGP_Fig5_make_figure.py AGP_Fig5_GABS.xlsx AGP_Fig5_GABS
+python figures/AGP_Fig5_make_figure.py figures/AGP_Fig5_GABS.xlsx reproduced/AGP_Fig5_GABS
 ```
 
-Draws Fig. 5 from AGP_Fig5_GABS.xlsx. It reads the plotted scores and intervals from the workbook and computes no statistic, so it is not one of the verification commands above.
+Draws Fig. 5 from figures/AGP_Fig5_GABS.xlsx. It reads the plotted scores and intervals from the workbook and computes no statistic, so it is not one of the verification commands above.
+
+## Rating cards (not a statistical check)
+
+```
+python instruments/rating_cards/source/check_text.py
+```
+
+Compares the text of the ten re-rendered rating cards with instruments/AGP_questionnaire.md. Expected output: 7 of 7 items match for each criterion, then "All items match". The instructions for redrawing the cards are in [instruments/rating_cards/README.md](instruments/rating_cards/README.md).
 
 ## What needs the restricted workbook
 
-Reliability (alpha, ICC), the rater-level bootstrap, split-half and leave-one-rater-out stability, and the cap scenarios need the restricted anonymized workbook. Their outputs are included as CSV files (see the Files table in README.md).
+Reliability (alpha, ICC), the rater-level bootstrap, split-half and leave-one-rater-out stability, and the cap scenarios need the restricted anonymized workbook. Their outputs are included in results/ (see the File inventory in [README.md](README.md)).

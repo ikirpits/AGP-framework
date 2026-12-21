@@ -1,7 +1,7 @@
 """Draws manuscript Fig. 5 (GABS rankings) from AGP_Fig5_GABS.xlsx, sheet "Fig5 data".
 
 Usage:
-    python AGP_Fig5_make_figure.py AGP_Fig5_GABS.xlsx AGP_Fig5_GABS [--strict]
+    python figures/AGP_Fig5_make_figure.py figures/AGP_Fig5_GABS.xlsx reproduced/AGP_Fig5_GABS [--strict]
 
 Writes AGP_Fig5_GABS.png (600 dpi), AGP_Fig5_GABS.pdf (fonts embedded) and AGP_Fig5_GABS.svg
 (text as vector outlines, so it looks the same without the font installed),
@@ -82,6 +82,8 @@ y = (H - 1238) / H
 x0 = cx - (w1 + w2) / 2
 t1.set_position((x0, y)); t2.set_position((x0 + w1, y))
 t1.set_va('center'); t2.set_va('center')
+import os
+os.makedirs(os.path.dirname(base) or '.', exist_ok=True)
 fig.savefig(base + '.png', dpi=600)
 fig.savefig(base + '.pdf')
 fig.savefig(base + '.svg')

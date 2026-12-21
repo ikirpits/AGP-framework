@@ -8,13 +8,20 @@
 Resamples with an undefined correlation (all resampled values tied) are counted and excluded.
 
 Usage:
-  python agp_spearman_ci.py AGP_dataset_anonymized.xlsx [seed]   both intervals (rating file available on request)
-  python agp_spearman_ci.py agp_reproduced_results.csv [seed]    method-level interval only, from public aggregate scores
+  python code/agp_spearman_ci.py AGP_dataset_anonymized.xlsx [seed]   both intervals (rating file available on request)
+  python code/agp_spearman_ci.py results/agp_reproduced_results.csv [seed]    method-level interval only, from public aggregate scores
 """
 import sys
 import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
+
+# Paths (RR50 folder layout): inputs default to the package folders, outputs go to ./reproduced
+# (or the folder named in the AGP_OUTPUT environment variable), so the published files in results/ stay unchanged.
+import os as _os
+from pathlib import Path as _Path
+ROOT = _Path(__file__).resolve().parent.parent
+OUTDIR = _Path(_os.environ.get('AGP_OUTPUT', 'reproduced')); OUTDIR.mkdir(parents=True, exist_ok=True)
 
 SRC = sys.argv[1] if len(sys.argv) > 1 else 'AGP_dataset_anonymized.xlsx'
 SEED = int(sys.argv[2]) if len(sys.argv) > 2 else 2026
@@ -73,4 +80,4 @@ rows.append(dict(analysis='method-level bootstrap (exploratory)', resamples=1000
 out = pd.DataFrame(rows)
 print(out.to_string(index=False))
 if not SRC.endswith('.csv'):
-    out.to_csv('agp_spearman_ci.csv', index=False)
+    out.to_csv(OUTDIR / 'agp_spearman_ci.csv', index=False)

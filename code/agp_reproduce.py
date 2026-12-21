@@ -3,7 +3,7 @@
 AGP primary results from the anonymized dataset.
 
 Usage
-    python agp_reproduce.py AGP_dataset_anonymized.xlsx
+    python code/agp_reproduce.py AGP_dataset_anonymized.xlsx
 
 Needs: pandas, numpy, scipy, openpyxl
 
@@ -16,7 +16,7 @@ Reads the tab Ratings_long and reproduces
      approximation) and the Spearman correlation between X and Y.
   3. Reliability summaries are in the manuscript (Section 5.1) and Supplementary Table S1.
 
-Prints the results and writes agp_reproduced_results.csv next to the input file.
+Prints the results and writes agp_reproduced_results.csv to the output folder (default ./reproduced).
 The bootstrap intervals are checked by agp_verify.py (independent Python implementation)
 against the Google Apps Script in Code.gs.
 """
@@ -25,6 +25,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.stats import wilcoxon, spearmanr, rankdata
+
+# Paths (RR50 folder layout): inputs default to the package folders, outputs go to ./reproduced
+# (or the folder named in the AGP_OUTPUT environment variable), so the published files in results/ stay unchanged.
+import os as _os
+from pathlib import Path as _Path
+ROOT = _Path(__file__).resolve().parent.parent
+OUTDIR = _Path(_os.environ.get('AGP_OUTPUT', 'reproduced')); OUTDIR.mkdir(parents=True, exist_ok=True)
 
 THRESHOLD = 3.0
 src = Path(sys.argv[1])
@@ -57,4 +64,4 @@ wn = wilcoxon(r.Y, r.X, method="approx")
 print(f"Wilcoxon normal approximation: p = {wn.pvalue:.4f}")
 rho, p = spearmanr(r.X, r.Y)
 print(f"Spearman X-Y across methods: rho = {rho:.4f}, p = {p:.4f}")
-r.round(6).to_csv(src.with_name("agp_reproduced_results.csv"))
+r.round(6).to_csv(OUTDIR / "agp_reproduced_results.csv")

@@ -3,15 +3,22 @@
 author classification in instruments/AGP_caps_classification.csv (80 governance cells, G2 to G5;
 10 cells in 5 methods are optional or tailorable; the classification is author-coded from the evidence
 cards and not independently verified).
-Usage: python agp_caps_sensitivity.py AGP_dataset_anonymized.xlsx [instruments/AGP_caps_classification.csv]
+Usage: python code/agp_caps_sensitivity.py AGP_dataset_anonymized.xlsx [instruments/AGP_caps_classification.csv]
 Each individual governance rating in an optional (tailorable) cell is capped at the scenario value
 before aggregation: score = min(score, cap). Ratings of prescribed cells and of A1-A5 and G1 are unchanged.
 Reports, per scenario: mean X, mean Y, gap (Y - X), exact Wilcoxon p, Spearman rho of GABS against the
 primary GABS, and the methods that change quadrant at threshold 3.0 (and the top three)."""
 import sys, numpy as np, pandas as pd
 from scipy.stats import wilcoxon, spearmanr
+
+# Paths (RR50 folder layout): inputs default to the package folders, outputs go to ./reproduced
+# (or the folder named in the AGP_OUTPUT environment variable), so the published files in results/ stay unchanged.
+import os as _os
+from pathlib import Path as _Path
+ROOT = _Path(__file__).resolve().parent.parent
+OUTDIR = _Path(_os.environ.get('AGP_OUTPUT', 'reproduced')); OUTDIR.mkdir(parents=True, exist_ok=True)
 SRC = sys.argv[1] if len(sys.argv) > 1 else 'AGP_dataset_anonymized.xlsx'
-CLS = sys.argv[2] if len(sys.argv) > 2 else 'instruments/AGP_caps_classification.csv'
+CLS = sys.argv[2] if len(sys.argv) > 2 else str(ROOT / 'instruments' / 'AGP_caps_classification.csv')
 L = pd.read_excel(SRC, 'Ratings_long'); C = pd.read_csv(CLS)
 cls = {(r.method, r.criterion): r.classification for r in C.itertuples()}
 # input validation: the file must hold exactly one valid class for each rated method x G2..G5 cell, and nothing else
@@ -40,4 +47,4 @@ for co, ct in [(None, None)] + SCEN:
         meanY=round(r.Y.mean(), 4), gap=round(r.Y.mean() - r.X.mean(), 4), wilcoxon_exact_p=round(wilcoxon(r.Y, r.X, method='exact').pvalue, 5),
         spearman_vs_primary=round(spearmanr(base.GABS, r.GABS)[0], 3),
         quadrant_changes=int((q != qb).sum()), changed=', '.join(r.index[q != qb]), top3=top3))
-o = pd.DataFrame(rows); print(o.to_string(index=False)); o.to_csv('agp_caps_scenarios.csv', index=False)
+o = pd.DataFrame(rows); print(o.to_string(index=False)); o.to_csv(OUTDIR / 'agp_caps_scenarios.csv', index=False)

@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
 """Median aggregation, exclusion of G1 and/or G4, and alternative quadrant thresholds (manuscript Tables 8 and 9),
-from the anonymized ratings. Usage: python agp_robustness.py AGP_dataset_anonymized.xlsx [seed]
+from the anonymized ratings. Usage: python code/agp_robustness.py AGP_dataset_anonymized.xlsx [seed]
+
 Aggregation follows Code.gs: values of all raters and criteria of an axis are stacked within a group, the mean (or median) is
 taken, and the group results are averaged for methods rated in both groups. Bootstrap: 5,000 resamples of raters within group.
 Threshold stability is the share of resamples in which a method stays in its quadrant, reported as the number of methods
 with at least 90 percent stability (Code.gs, tab 4, uses a different random generator, so small differences are possible)."""
 import sys, numpy as np, pandas as pd
 from scipy.stats import spearmanr
+# Paths (RR50 folder layout): inputs default to the package folders, outputs go to ./reproduced
+# (or the folder named in the AGP_OUTPUT environment variable), so the published files in results/ stay unchanged.
+import os as _os
+from pathlib import Path as _Path
+ROOT = _Path(__file__).resolve().parent.parent
+OUTDIR = _Path(_os.environ.get('AGP_OUTPUT', 'reproduced')); OUTDIR.mkdir(parents=True, exist_ok=True)
 SRC = sys.argv[1] if len(sys.argv) > 1 else 'AGP_dataset_anonymized.xlsx'
 SEED = int(sys.argv[2]) if len(sys.argv) > 2 else 2026
 L = pd.read_excel(SRC, 'Ratings_long')
@@ -27,7 +34,7 @@ for name, gc, agg in [('Median instead of mean', G, 'median'), ('Excluding G1', 
     x, y, g = xy(gc, agg); q = quad(x, y)
     rows.append(dict(scenario=name, spearman_vs_main=round(spearmanr(g0, g)[0], 3), quadrant_changes=int((q != q0).sum()),
                      changed=', '.join(np.array(methods)[q != q0]), top3=', '.join(np.array(methods)[np.argsort(-g)[:3]])))
-R = pd.DataFrame(rows); print(R.to_string(index=False)); R.to_csv('agp_robustness_scenarios.csv', index=False)
+R = pd.DataFrame(rows); print(R.to_string(index=False)); R.to_csv(OUTDIR / 'agp_robustness_scenarios.csv', index=False)
 
 # bootstrap quadrant stability at several thresholds
 rng = np.random.default_rng(SEED); NB = 5000
@@ -53,7 +60,7 @@ for t in (3.0, 2.75, 2.5, 3.25, 3.5):
     base = quad(x0, y0, t); share = (quad(XB, YB, t) == base).mean(0)
     out.append(dict(threshold=t, methods_ge_90pct_stable=int((share >= .9).sum()), integrated_frontier=int((base == 'AG').sum()),
                     min_share_integrated_frontier=round(float(share[base == 'AG'].min()), 4) if (base == 'AG').any() else None))
-T = pd.DataFrame(out); print(); print(T.to_string(index=False)); T.to_csv('agp_threshold_stability_python.csv', index=False)
+T = pd.DataFrame(out); print(); print(T.to_string(index=False)); T.to_csv(OUTDIR / 'agp_threshold_stability_python.csv', index=False)
 # methods closest to the 90 percent line at each threshold (for transparency)
 for t in (3.25,):
     share = (quad(XB, YB, t) == quad(x0, y0, t)).mean(0)
@@ -63,12 +70,13 @@ for t in (3.25,):
 # method-level stability for every threshold, Python implementation (numpy PCG64, seed SEED, unrounded shares).
 # The Code.gs rows (exact shares from tab 4 of the rating workbook, seed 2026) are kept as they are in the file and never overwritten.
 import os
-OUT = 'agp_threshold_stability_by_method.csv'
+OUT = OUTDIR / 'agp_threshold_stability_by_method.csv'
+PUBLISHED = ROOT / 'results' / 'agp_threshold_stability_by_method.csv'  # holds the Code.gs rows
 py = []
 for t in (2.5, 2.75, 3.0, 3.25, 3.5):
     base = quad(x0, y0, t); share = (quad(XB, YB, t) == base).mean(0)
     for i, m in enumerate(methods):
         py.append(dict(method=m, threshold=t, primary_quadrant=base[i], bootstrap_resamples=NB, quadrant_stability=round(float(share[i]), 4),
                        stable_at_90pct=bool(share[i] >= .9), implementation='Python', random_seed=SEED))
-old = pd.read_csv(OUT) if os.path.exists(OUT) else pd.DataFrame(columns=list(py[0]))
+old = pd.read_csv(PUBLISHED) if os.path.exists(PUBLISHED) else pd.DataFrame(columns=list(py[0]))
 pd.concat([old[old.implementation != 'Python'], pd.DataFrame(py)]).to_csv(OUT, index=False)
