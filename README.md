@@ -2,7 +2,7 @@
 
 Supporting material for "The AGP framework: A multi-rater assessment of prescribed agility and governance in software development methods" (Journal of Systems and Software).
 
-Archived version: Zenodo, https://doi.org/10.5281/zenodo.25488087 (cite as Kirpitsas and Pachidis, 2026b). Development copy: https://github.com/ikirpits/AGP-framework
+Archive: Zenodo, DOI 10.5281/zenodo.25488087 (cite as Kirpitsas and Pachidis, 2026b). The DOI is reserved and resolves once the archived version is published. Development copy: https://github.com/ikirpits/AGP-framework
 
 The Agility-Governance Positioning (AGP) framework is a comparative assessment framework for examining the delivery agility and IS audit and governance capabilities prescribed by software development methods. It comprises conceptual foundations, an assessment instrument, a scoring and positioning model, and an application protocol. This package documents the framework and its empirical application, including the AGP matrix.
 
@@ -91,7 +91,7 @@ The questionnaire consent promised that findings would be presented in summary f
 |---|---|
 | [README.md](README.md) | This guide |
 | [VERIFICATION.md](VERIFICATION.md) | Step-by-step check of the headline results from the public files only, with the expected output of each command |
-| [CITATION.cff](CITATION.cff) | Citation metadata of this package, with the Zenodo DOI |
+| [CITATION.cff](CITATION.cff) | Citation metadata of this package, with the reserved Zenodo DOI |
 | [requirements.txt](requirements.txt) | Pinned Python libraries |
 | [LICENSE](LICENSE) | MIT license for the code |
 | [DATA_LICENSE.md](DATA_LICENSE.md) | CC BY 4.0 license for the data and documentation |

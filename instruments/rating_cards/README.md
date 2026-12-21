@@ -10,7 +10,7 @@ The cards are re-renderings from the questionnaire definitions, not screenshots 
 |---|---|
 | Text of definitions, anchors, notes and instructions | Verified. Identical to [AGP_questionnaire.md](../AGP_questionnaire.md) for all ten criteria (run [check_text.py](source/check_text.py)), and identical for Groups A and B |
 | Session 2 styling (colours, layout, counter) | Verified from the Session 2 forms |
-| Session 1 styling | Inferred. The Session 1 forms could not be displayed, so the agility cards use the Session 2 styling |
+| Session 1 styling | Inferred from the available form definitions and the retained card graphics (the agility card deck shows this design). The Session 1 pages could not be displayed, so the agility cards use the Session 2 styling |
 | Font | The forms used Arial. These renders use Liberation Sans, which has the same letter widths |
 | Historical presentation | Not established day by day. No version history of the forms was available |
 
