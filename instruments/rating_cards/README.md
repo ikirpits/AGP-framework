@@ -21,7 +21,7 @@ Both governance cap rules are kept as administered: the Session 2 instruction bo
 | Folder | Content |
 |---|---|
 | [cards/](cards/) | One PNG per criterion (card_A1.png to card_G5.png), 1,980 pixels wide |
-| [figures/](figures/) | Supplementary Figures S1 and S2, two pages each, as PNG and PDF (Fig_S1_page1 to Fig_S2_page2) |
+| [figures/](figures/) | Supplementary Figures S1 and S2 as PNG and PDF (Fig_S1, Fig_S2): three cards on top, two cards and the session's instruction box below |
 | [source/](source/) | [scales.py](source/scales.py) (panel HTML), [style.css](source/style.css) (form styling), [render.py](source/render.py) (render script), [check_text.py](source/check_text.py) (text check), [requirements.txt](source/requirements.txt) |
 
 ## Regenerating the cards
@@ -35,4 +35,4 @@ python instruments/rating_cards/source/check_text.py
 python instruments/rating_cards/source/render.py reproduced/rating_cards
 ```
 
-The render script writes the ten cards and the four figure pages to the folder given. To use an installed Chrome instead of the Playwright browser, set the environment variable AGP_CHROME to its path. Small pixel differences can arise from the installed fonts.
+The render script writes the ten cards and the two figures to the folder given. To use an installed Chrome instead of the Playwright browser, set the environment variable AGP_CHROME to its path. Small pixel differences can arise from the installed fonts.
