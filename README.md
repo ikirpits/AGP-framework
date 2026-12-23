@@ -2,7 +2,7 @@
 
 Supporting material for "The AGP framework: A multi-rater assessment of prescribed agility and governance in software development methods" (Journal of Systems and Software).
 
-Archive: Zenodo, DOI 10.5281/zenodo.25488087 (cite as Kirpitsas and Pachidis, 2026b). The DOI is reserved and resolves once the archived version is published. Development copy: https://github.com/ikirpits/AGP-framework
+Archival DOI: https://doi.org/10.5281/zenodo.25488087 (cite as Kirpitsas and Pachidis, 2026b). Development copy: https://github.com/ikirpits/AGP-framework
 
 The Agility-Governance Positioning (AGP) framework is a comparative assessment framework for examining the delivery agility and IS audit and governance capabilities prescribed by software development methods. It comprises conceptual foundations, an assessment instrument, a scoring and positioning model, and an application protocol. This package documents the framework and its empirical application, including the AGP matrix.
 
@@ -33,7 +33,7 @@ Which file to consult:
 | Read the data | A web browser, Excel or LibreOffice. No installation |
 | Run the statistical checks and the Fig. 5 script | Python 3.13 (the tested version) with the packages pinned in [requirements.txt](requirements.txt): pandas 3.0.5, numpy 2.5.3, scipy 1.18.1, openpyxl 3.1.5 and matplotlib 3.11.2. Install them with `pip install -r requirements.txt` |
 | Run the eight restricted-data commands | The anonymized rating workbook AGP_dataset_anonymized.xlsx, available on request (see [Data access](#data-access)) |
-| Produce Fig. 5 in its final font | Times New Roman (regular and bold) installed on the computer |
+| Reproduce Fig. 5 with the manuscript typography | Times New Roman font |
 | Redraw the rating cards | Playwright 1.63.0 and its Chromium browser, as described in [instruments/rating_cards/README.md](instruments/rating_cards/README.md) |
 | Run Code.gs | Nothing to install. It is the Google Apps Script kept as run inside the original rating workbook, for reference |
 
@@ -103,7 +103,7 @@ The questionnaire consent promised that findings would be presented in summary f
 |---|---|
 | [README.md](README.md) | This guide |
 | [VERIFICATION.md](VERIFICATION.md) | Step-by-step check of the headline results from the public files only, with the expected output of each command |
-| [CITATION.cff](CITATION.cff) | Citation metadata of this package, with the reserved Zenodo DOI |
+| [CITATION.cff](CITATION.cff) | Citation metadata of this package, with the Zenodo DOI |
 | [requirements.txt](requirements.txt) | Pinned Python libraries |
 | [LICENSE](LICENSE) | MIT license for the code |
 | [DATA_LICENSE.md](DATA_LICENSE.md) | CC BY 4.0 license for the data and documentation |
@@ -157,7 +157,7 @@ The questionnaire consent promised that findings would be presented in summary f
 | [agp_quadrant_probabilities.csv](results/agp_quadrant_probabilities.csv) | Share of bootstrap resamples in which each method falls in each quadrant. Output of agp_verify.py |
 | [agp_robustness_scenarios.csv](results/agp_robustness_scenarios.csv) | Median aggregation and exclusion of G1 and G4. Output of agp_robustness.py |
 | [agp_threshold_stability_by_method.csv](results/agp_threshold_stability_by_method.csv) | Share of 5,000 bootstrap resamples in which each of the 20 methods keeps its quadrant at thresholds 2.5, 2.75, 3.0, 3.25 and 3.5, for two implementations kept separately. Code.gs rows are the exact shares from tab 4 of the rating workbook (seed 2026), which are the values reported in the manuscript. Python rows are unrounded too (agp_robustness.py, seed 2026) and serve as an independent cross-check. The two random generators differ, so individual shares can differ by up to about 1.5 percentage points, while the counts of methods at 90% or more agree at every threshold |
-| [agp_threshold_stability.csv](results/agp_threshold_stability.csv) | Summary per threshold from the Code.gs rows (the values reported in the manuscript): methods with at least 90 percent quadrant stability, number of Integrated Frontier methods and the lowest stability among them |
+| [agp_threshold_stability.csv](results/agp_threshold_stability.csv) | Summary per threshold from the Code.gs rows (the values reported in the manuscript): methods with at least 90% quadrant stability, number of Integrated Frontier methods and the lowest stability among them |
 | [agp_threshold_stability_python.csv](results/agp_threshold_stability_python.csv) | The same summary from the Python cross-check (agp_robustness.py, seed 2026) |
 | [agp_weight_sensitivity_results.json](results/agp_weight_sensitivity_results.json) | Results of the criterion-weight analysis. Output of agp_weight_sensitivity.py and agp_weight_sensitivity_aggregate.py |
 | [agp_spearman_ci.csv](results/agp_spearman_ci.csv) | Rater-level and method-level intervals for the agility-governance correlation. Output of agp_spearman_ci.py |
@@ -192,7 +192,7 @@ Structured literature search: the result counts are in Fig. 2 of the manuscript,
 
 Reproduced from the restricted workbook with the scripts in this package (the headline results can also be checked from the public aggregate file): X, Y, GABS, ranks, quadrants, Wilcoxon and Spearman tests, panel-level and criterion-level alpha and ICC, pairwise agreement, bootstrap intervals and quadrant probabilities, split-half and leave-one-rater-out stability, random and extreme criterion weights, and the optional-element cap scenarios, median aggregation, the exclusion of G1 and G4, the alternative quadrant thresholds, and the exclusion of KIBO from the comparative set.
 
-Quadrant stability is classified on unrounded shares and rounded only for presentation. Code.gs stores the exact share of the 5,000 resamples (seed 2026). The counts of methods with at least 90 percent stability are 18, 18, 16, 15 and 16 at 3.0, 2.75, 2.5, 3.25 and 3.5 in both Code.gs and agp_robustness.py, as reported in the manuscript. At 3.25, PRINCE2 Agile is just below the line (89.98 percent in Code.gs, 89.76 percent in Python).
+Quadrant stability uses the exact share of the 5,000 resamples (seed 2026), rounded only for display. Code.gs and agp_robustness.py give the same counts of methods with at least 90% stability: 18, 18, 16, 15 and 16 at thresholds 3.0, 2.75, 2.5, 3.25 and 3.5, as in the manuscript. The only borderline case is PRINCE2 Agile at 3.25, just below 90% in both (89.98% in Code.gs, 89.76% in Python).
 
 ## Provenance
 
