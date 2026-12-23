@@ -12,7 +12,7 @@ from scipy.stats import rankdata
 import os as _os
 from pathlib import Path as _Path
 ROOT = _Path(__file__).resolve().parent.parent
-OUTDIR = _Path(_os.environ.get('AGP_OUTPUT', 'reproduced')); OUTDIR.mkdir(parents=True, exist_ok=True)
+OUTDIR = _Path(_os.environ.get('AGP_OUTPUT', ROOT / 'reproduced')); OUTDIR.mkdir(parents=True, exist_ok=True)
 SRC=sys.argv[1]
 T3="""SAFe 1 1 3,781 4,02
 DevOps 2 2 3,653 3,88

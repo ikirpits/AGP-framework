@@ -24,7 +24,7 @@ import pandas as pd
 import os as _os
 from pathlib import Path as _Path
 ROOT = _Path(__file__).resolve().parent.parent
-OUTDIR = _Path(_os.environ.get('AGP_OUTPUT', 'reproduced')); OUTDIR.mkdir(parents=True, exist_ok=True)
+OUTDIR = _Path(_os.environ.get('AGP_OUTPUT', ROOT / 'reproduced')); OUTDIR.mkdir(parents=True, exist_ok=True)
 src = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "results" / "agp_method_results.csv"
 cm = pd.read_csv(src).set_index("method")
 M = sorted(cm.index)

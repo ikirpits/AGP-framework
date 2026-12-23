@@ -16,7 +16,7 @@ from scipy.stats import wilcoxon, spearmanr
 import os as _os
 from pathlib import Path as _Path
 ROOT = _Path(__file__).resolve().parent.parent
-OUTDIR = _Path(_os.environ.get('AGP_OUTPUT', 'reproduced')); OUTDIR.mkdir(parents=True, exist_ok=True)
+OUTDIR = _Path(_os.environ.get('AGP_OUTPUT', ROOT / 'reproduced')); OUTDIR.mkdir(parents=True, exist_ok=True)
 SRC = sys.argv[1] if len(sys.argv) > 1 else 'AGP_dataset_anonymized.xlsx'
 CLS = sys.argv[2] if len(sys.argv) > 2 else str(ROOT / 'instruments' / 'AGP_caps_classification.csv')
 L = pd.read_excel(SRC, 'Ratings_long'); C = pd.read_csv(CLS)

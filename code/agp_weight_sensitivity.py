@@ -23,7 +23,7 @@ import pandas as pd
 import os as _os
 from pathlib import Path as _Path
 ROOT = _Path(__file__).resolve().parent.parent
-OUTDIR = _Path(_os.environ.get('AGP_OUTPUT', 'reproduced')); OUTDIR.mkdir(parents=True, exist_ok=True)
+OUTDIR = _Path(_os.environ.get('AGP_OUTPUT', ROOT / 'reproduced')); OUTDIR.mkdir(parents=True, exist_ok=True)
 src = Path(sys.argv[1])
 L = pd.read_excel(src, "Ratings_long")
 cm = L.groupby(["method", "group", "criterion"]).score.mean().groupby(["method", "criterion"]).mean().unstack("criterion")

@@ -1,6 +1,6 @@
 # Verifying the headline results from the public files
 
-The checks below use only the files in this package. They do not need the restricted anonymized workbook. Run every command from the top folder of the package. Outputs are written to a folder named reproduced, so the published files in results/ stay unchanged. Rater-level ratings are not part of this package (see Data access in [README.md](README.md)).
+The checks below use only the files in this package. They do not need the restricted anonymized workbook. Run every command from the top folder of the package. Outputs are written to the folder reproduced/ in the top folder of the package, so the published files in results/ stay unchanged. Rater-level ratings are not part of this package (see Data access in [README.md](README.md)).
 
 ## Setup
 

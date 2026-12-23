@@ -24,6 +24,18 @@ Which file to consult:
 - To see the scores, ranks and quadrants of the 20 methods: [results/agp_method_results.xlsx](results/agp_method_results.xlsx).
 - To see how the included studies were selected: [literature/AGP_literature_screening_records.xlsx](literature/AGP_literature_screening_records.xlsx) and [literature/AGP_search_queries.md](literature/AGP_search_queries.md).
 - To check the reported statistics yourself: follow [VERIFICATION.md](VERIFICATION.md).
+- To find out what you need to run the code: see [Requirements](#requirements).
+
+## Requirements
+
+| To | You need |
+|---|---|
+| Read the data | A web browser, Excel or LibreOffice. No installation |
+| Run the statistical checks and the Fig. 5 script | Python 3.13 (the tested version) with the packages pinned in [requirements.txt](requirements.txt): pandas 3.0.5, numpy 2.5.3, scipy 1.18.1, openpyxl 3.1.5 and matplotlib 3.11.2. Install them with `pip install -r requirements.txt` |
+| Run the eight restricted-data commands | The anonymized rating workbook AGP_dataset_anonymized.xlsx, available on request (see [Data access](#data-access)) |
+| Produce Fig. 5 in its final font | Times New Roman (regular and bold) installed on the computer |
+| Redraw the rating cards | Playwright 1.63.0 and its Chromium browser, as described in [instruments/rating_cards/README.md](instruments/rating_cards/README.md) |
+| Run Code.gs | Nothing to install. It is the Google Apps Script kept as run inside the original rating workbook, for reference |
 
 ## Reading the data files
 
@@ -37,7 +49,7 @@ For the three files that people most often read, an Excel copy with the same con
 
 ## Reproducing the analyses
 
-Run every command from the top folder of the package. Outputs are written to a new folder named reproduced, so the published files in results/ are never overwritten. A different output folder can be set with the environment variable AGP_OUTPUT.
+Run every command from the top folder of the package. Outputs are written to the folder reproduced/ in the top folder of the package, so the published files in results/ are never overwritten. A different output folder can be set with the environment variable AGP_OUTPUT.
 
 Public data only (no restricted files needed):
 

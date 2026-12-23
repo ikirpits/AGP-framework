@@ -31,7 +31,7 @@ from scipy.stats import wilcoxon, spearmanr, rankdata
 import os as _os
 from pathlib import Path as _Path
 ROOT = _Path(__file__).resolve().parent.parent
-OUTDIR = _Path(_os.environ.get('AGP_OUTPUT', 'reproduced')); OUTDIR.mkdir(parents=True, exist_ok=True)
+OUTDIR = _Path(_os.environ.get('AGP_OUTPUT', ROOT / 'reproduced')); OUTDIR.mkdir(parents=True, exist_ok=True)
 
 THRESHOLD = 3.0
 src = Path(sys.argv[1])

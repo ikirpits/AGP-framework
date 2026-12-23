@@ -15,7 +15,7 @@ from scipy.stats import wilcoxon, spearmanr
 import os as _os
 from pathlib import Path as _Path
 ROOT = _Path(__file__).resolve().parent.parent
-OUTDIR = _Path(_os.environ.get('AGP_OUTPUT', 'reproduced')); OUTDIR.mkdir(parents=True, exist_ok=True)
+OUTDIR = _Path(_os.environ.get('AGP_OUTPUT', ROOT / 'reproduced')); OUTDIR.mkdir(parents=True, exist_ok=True)
 d = pd.read_csv(sys.argv[1] if len(sys.argv) > 1 else ROOT / "results" / "agp_method_results.csv")
 A = [f"A{i}" for i in range(1, 6)]; G = [f"G{i}" for i in range(1, 6)]
 def quad(x, y):
