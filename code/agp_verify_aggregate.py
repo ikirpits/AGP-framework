@@ -10,7 +10,7 @@ split-half, leave-one-rater-out and cap analyses cannot be run from this file.""
 import sys, numpy as np, pandas as pd
 from scipy.stats import wilcoxon, spearmanr
 
-# Paths (RR50 folder layout): inputs default to the package folders, outputs go to ./reproduced
+# Paths (package folder layout): inputs default to the package folders, outputs go to ./reproduced
 # (or the folder named in the AGP_OUTPUT environment variable), so the published files in results/ stay unchanged.
 import os as _os
 from pathlib import Path as _Path

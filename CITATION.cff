@@ -2,13 +2,16 @@ cff-version: 1.2.0
 message: "If you use this package, please cite it as below. Code is licensed under MIT (LICENSE). Data, instruments and documentation are licensed under CC BY 4.0 (DATA_LICENSE.md)."
 title: "Supplementary material, data and code for “The AGP framework: A multi-rater assessment of prescribed agility and governance in software development methods”"
 doi: "10.5281/zenodo.25488087"
+version: "1.0.0"
 type: dataset
 authors:
   - family-names: "Kirpitsas"
     given-names: "Ioannis"
+    orcid: "https://orcid.org/0000-0002-2105-4871"
     affiliation: "Department of Informatics, Democritus University of Thrace"
   - family-names: "Pachidis"
     given-names: "Theodore"
+    orcid: "https://orcid.org/0000-0001-6329-0533"
     affiliation: "Department of Informatics, Democritus University of Thrace"
 repository-code: "https://github.com/ikirpits/AGP-framework"
 license:

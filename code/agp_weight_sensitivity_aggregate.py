@@ -19,7 +19,7 @@ from scipy.stats import spearmanr, wilcoxon
 from pathlib import Path
 import pandas as pd
 
-# Paths (RR50 folder layout): inputs default to the package folders, outputs go to ./reproduced
+# Paths (package folder layout): inputs default to the package folders, outputs go to ./reproduced
 # (or the folder named in the AGP_OUTPUT environment variable), so the published files in results/ stay unchanged.
 import os as _os
 from pathlib import Path as _Path

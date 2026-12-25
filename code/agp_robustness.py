@@ -8,7 +8,7 @@ Threshold stability is the share of resamples in which a method stays in its qua
 with at least 90 percent stability (Code.gs, tab 4, uses a different random generator, so small differences are possible)."""
 import sys, numpy as np, pandas as pd
 from scipy.stats import spearmanr
-# Paths (RR50 folder layout): inputs default to the package folders, outputs go to ./reproduced
+# Paths (package folder layout): inputs default to the package folders, outputs go to ./reproduced
 # (or the folder named in the AGP_OUTPUT environment variable), so the published files in results/ stay unchanged.
 import os as _os
 from pathlib import Path as _Path
