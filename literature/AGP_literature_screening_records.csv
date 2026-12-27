@@ -5,7 +5,7 @@ record_no,databases,title,first_author,year,doi,stage_outcome,criterion_code,not
 7,ACM,Hybrid Agile-Waterfall Methodology for Philippine Public Sector Procurement Planning System,Gamido,2026,10.1145/3789418.3789438,Included,,
 9,ACM,Genetic algorithm based probabilistic model for agile project success in global software development,Shameem,2023,10.1016/j.asoc.2023.109998,Excluded at title and abstract,EC2,no governance dimension
 11,ACM,AI Governance and the Decentralization of Technology Production: An Investigation of AI-Based IPA Bots,Kathuria,2026,10.1287/isre.2023.0588,Excluded at title and abstract,EC1,unrelated to software development methods
-13,ACM; Scopus,The Evolution of Agile and Hybrid Project Management Methodologies: A Systematic Literature Review,Leech B.,2026,10.1145/3779657.3779696,Included,,
+13,ACM; Scopus,The Evolution of Agile and Hybrid Project Management Methodologies: A Systematic Literature Review,Leech B.,2025,10.1145/3779657.3779696,Included,,
 15,ACM,Agile-CMMI V2.0 alignment: Bringing to light the agile artifacts pointed out by CMMI,Henriquez,2022,10.1016/j.csi.2021.103610,Not retrieved,EC5,full text not obtained
 17,ACM,A study of value in agile software development organizations,Alahyari,2017,,Excluded at title and abstract,EC2,"value aspects, no governance or control"
 18,ACM,Predicting failures in agile software development through data analytics,Batarseh,2018,10.1007/s11219-015-9285-3,Excluded at title and abstract,EC2,failure prediction analytics
@@ -50,7 +50,7 @@ record_no,databases,title,first_author,year,doi,stage_outcome,criterion_code,not
 90,ACM; Scopus,Beyond Vendor Lock-In: Hybrid EVM-based Event-Driven Architecture for Cross-Organization Collaboration: Trade-Offs DevOps Can Make: Cloud-Based Serverless vs Ethereum Serverless Contracts,Karmaker S.,2026,10.1145/3786157.3788572,Excluded at title and abstract,EC1,serverless architecture
 92,ACM,Tailoring for agile methodologies: a framework for sustaining quality and productivity,Uikey,2016,10.1504/ijbis.2016.080216,Not retrieved,EC5,full text not obtained
 94,ACM; Scopus,Governance of an agile software project,Talby D.,2009,10.1109/sdg.2009.5071336,Included,,
-96,ACM,The Security Intention Meeting Series as a way to increase visibility of software security decisions in agile development projects,T\ondel,2019,10.1145/3339252.3340337,Included,,
+96,ACM,The Security Intention Meeting Series as a way to increase visibility of software security decisions in agile development projects,Tøndel,2019,10.1145/3339252.3340337,Included,,
 98,ACM,How product owner teams scale agile methods to large distributed enterprises,Bass,2015,10.1007/s10664-014-9322-z,Excluded at title and abstract,EC2,product owner scaling without governance
 100,ACM; Scopus,"A framework to support the evaluation, adoption and improvement of agile methods in practice",Qumer A.,2008,10.1016/j.jss.2007.12.806,Included,,
 102,ACM,Case Study of Agile Security Engineering: Building Identity Management for a Government Agency,Rindell,2017,10.4018/ijsse.2017010103,Not retrieved,EC5,full text not obtained
@@ -156,7 +156,7 @@ record_no,databases,title,first_author,year,doi,stage_outcome,criterion_code,not
 285,Scopus,Impact of lean software development into agile process model with integration testing prior to unit testing,Shahabuddin S.M.,2017,,Excluded at title and abstract,EC2,integration testing
 286,Scopus,Aligning strategic-driven governance of business IT services with their agile development: A conceptual modeling-based approach,Tsilionis K.,2020,10.4018/978-1-7998-4165-4.ch012,Not retrieved,EC5,full text not obtained
 288,Scopus,Policy-Driven Shift-Left Security for Hybrid OpenShift CI/CD Pipelines,Jaiswal N.,2026,10.1109/icaiset66439.2026.11541712,Included,,
-290,Scopus,A systematic literature review of agile and maturity model research,Henriques V.,2017,10.28945/3666,Included,,
+290,Scopus,A systematic literature review of agile maturity model research,Henriques V.,2017,10.28945/3666,Included,,
 292,Scopus,Agile testing practices in software quality: State of the art review,Gil C.,2016,,Excluded at title and abstract,EC2,agile testing
 293,Scopus,"Managing agile: Strategy, implementation, organisation and people",Moran A.,2015,10.1007/978-3-319-16262-1,Included,,
 295,Scopus,The governance paradox: how sharing economy platforms redistribute risks for providers and consumers,Moorhouse M.,2026,10.1016/j.jbusres.2026.116391,Excluded at title and abstract,EC1,sharing economy
